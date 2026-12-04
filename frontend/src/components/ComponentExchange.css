@@ -1,0 +1,618 @@
+.component-exchange {
+  display: flex;
+  width: 100%;
+  max-width: 1450px;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0 auto;
+  padding: 30px 0 45px;
+  color: #243b2d;
+}
+
+.exchange-heading h1 {
+  margin: 8px 0;
+  color: #193d2d;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -1px;
+}
+
+.exchange-heading p,
+.exchange-section-heading p {
+  max-width: 780px;
+  margin: 0;
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.exchange-identity-panel,
+.exchange-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e4eae5;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(24, 61, 40, 0.035);
+}
+
+.exchange-identity-panel {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.7fr) 1fr;
+  align-items: end;
+  gap: 15px 20px;
+}
+
+.exchange-identity-panel label,
+.exchange-search-form label,
+.exchange-listing-form label,
+.exchange-request-form label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: #405047;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.exchange-identity-panel input,
+.exchange-search-form input,
+.exchange-search-form textarea,
+.exchange-listing-form input,
+.exchange-listing-form select,
+.exchange-listing-form textarea,
+.exchange-request-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  background: #f9fbf9;
+  color: #25372c;
+  font: inherit;
+  font-size: 13px;
+}
+
+.exchange-identity-panel input:focus,
+.exchange-search-form input:focus,
+.exchange-search-form textarea:focus,
+.exchange-listing-form input:focus,
+.exchange-listing-form select:focus,
+.exchange-listing-form textarea:focus,
+.exchange-request-form textarea:focus {
+  outline: 2px solid #55936b;
+  outline-offset: 1px;
+}
+
+.exchange-identity-panel > p {
+  margin: 0;
+  color: #718078;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.exchange-safety-notice,
+.exchange-hazard-warning {
+  margin: 0;
+  padding: 15px 17px;
+  border: 1px solid #efc0ac;
+  border-left: 5px solid #c85936;
+  border-radius: 10px;
+  background: #fff2ec;
+  color: #713e2d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.exchange-safety-notice strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #963f25;
+  font-size: 13px;
+}
+
+.exchange-safety-notice p {
+  margin: 0;
+}
+
+.exchange-error,
+.exchange-notice {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.exchange-error {
+  border: 1px solid #f0d4d0;
+  background: #fff0ee;
+  color: #a83228;
+}
+
+.exchange-notice {
+  background: #edf8ef;
+  color: #28613a;
+}
+
+.exchange-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.exchange-section-heading h2 {
+  margin: 6px 0 7px;
+  color: #193d2d;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+}
+
+.exchange-count {
+  flex: 0 0 auto;
+  color: #62836d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.exchange-search-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  align-items: end;
+  gap: 14px;
+}
+
+.exchange-search-form textarea,
+.exchange-listing-form textarea,
+.exchange-request-form textarea {
+  resize: vertical;
+}
+
+.exchange-spec-search,
+.exchange-wide-field {
+  grid-column: 1 / -1;
+}
+
+.exchange-scope-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px;
+  border-radius: 10px;
+  background: #edf3ed;
+}
+
+.exchange-scope-switch button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #526557;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.exchange-scope-switch button.active {
+  background: #315e40;
+  color: #ffffff;
+}
+
+.exchange-action {
+  justify-self: end;
+  min-height: 42px;
+  margin: 0;
+}
+
+.exchange-action:disabled,
+.exchange-listing-form button:disabled,
+.exchange-request-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.exchange-result-message {
+  margin: 16px 0 0;
+  color: #52645a;
+  font-size: 12px;
+}
+
+.exchange-match-note {
+  margin: 10px 0 17px;
+  color: #7b887f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.exchange-listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.exchange-listing-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e1e9e1;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.exchange-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 7px;
+  overflow: hidden;
+  margin: -2px -2px 13px;
+  border-radius: 9px;
+}
+
+.exchange-images img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  background: #f1f5f1;
+  object-fit: cover;
+}
+
+.exchange-image-placeholder {
+  display: grid;
+  height: 130px;
+  margin-bottom: 13px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f1f6f1;
+  color: #71a07a;
+  font-size: 43px;
+}
+
+.exchange-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.exchange-status,
+.exchange-trust {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 18px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.exchange-status {
+  background: #edf3ed;
+  color: #416b4b;
+}
+
+.exchange-status.requested {
+  background: #fff3dc;
+  color: #916a22;
+}
+
+.exchange-status.reserved {
+  background: #e3edf6;
+  color: #4479a5;
+}
+
+.exchange-status.exchanged,
+.exchange-status.reused {
+  background: #e1f3e5;
+  color: #176b37;
+}
+
+.exchange-trust {
+  background: #f4f1e7;
+  color: #75643c;
+}
+
+.exchange-local-label {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 18px;
+  background: #e4f2e7;
+  color: #34794c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.exchange-listing-card h3 {
+  margin: 12px 0 5px;
+  color: #254334;
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+}
+
+.exchange-source,
+.exchange-condition {
+  margin: 5px 0;
+  color: #68776c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.exchange-compatibility {
+  margin: 11px 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #f2f4f2;
+  color: #64736a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.exchange-compatibility.potential_match {
+  background: #eaf5ec;
+  color: #28613a;
+}
+
+.exchange-compatibility.mismatch {
+  background: #fff0ee;
+  color: #a83228;
+}
+
+.exchange-compatibility.unknown {
+  background: #fff8e9;
+  color: #80621f;
+}
+
+.exchange-specifications {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  padding: 11px;
+  border-radius: 8px;
+  background: #f7faf7;
+}
+
+.exchange-specifications > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.exchange-specifications dt {
+  color: #718078;
+  font-weight: 650;
+}
+
+.exchange-specifications dd {
+  margin: 0;
+  color: #34483a;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.exchange-listing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 12px;
+  margin-top: 12px;
+  color: #849188;
+  font-size: 10px;
+}
+
+.exchange-hazard-warning {
+  margin-top: 12px;
+  padding: 10px 12px;
+  font-size: 11px;
+}
+
+.exchange-request-button,
+.exchange-secondary-button,
+.exchange-request-actions button {
+  padding: 9px 13px;
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #30483a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.exchange-request-button {
+  width: 100%;
+  margin-top: 14px;
+  border-color: #b7d2bd;
+  background: #f0f7f1;
+  color: #28613a;
+}
+
+.exchange-request-button:hover:not(:disabled),
+.exchange-secondary-button:hover:not(:disabled),
+.exchange-request-actions button:hover:not(:disabled) {
+  border-color: #83aa8b;
+  background: #eaf4eb;
+}
+
+.exchange-owner-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 13px;
+  color: #718078;
+  font-size: 11px;
+}
+
+.exchange-request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7faf7;
+}
+
+.exchange-request-form label {
+  font-size: 11px;
+}
+
+.exchange-request-form .primary-button {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.exchange-empty {
+  display: flex;
+  min-height: 145px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: 10px;
+  background: #f7faf7;
+  color: #718078;
+  text-align: center;
+}
+
+.exchange-empty > span {
+  color: #6e9877;
+  font-size: 35px;
+}
+
+.exchange-empty strong {
+  color: #405047;
+  font-size: 13px;
+}
+
+.exchange-empty p,
+.exchange-empty-copy {
+  margin: 0;
+  color: #829087;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.exchange-listing-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.exchange-hazard-checkbox {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 9px !important;
+  color: #76552e !important;
+}
+
+.exchange-hazard-checkbox input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: #34794c;
+}
+
+.exchange-create-button {
+  justify-self: end;
+  margin: 0;
+}
+
+.exchange-request-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.exchange-request-groups h3 {
+  margin: 0 0 10px;
+  color: #284c38;
+  font-size: 14px;
+}
+
+.exchange-request-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid #e3ebe4;
+  border-radius: 9px;
+  background: #fbfdfb;
+}
+
+.exchange-request-card > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exchange-request-card strong {
+  color: #30483a;
+  font-size: 12px;
+}
+
+.exchange-request-card span,
+.exchange-request-card p {
+  margin: 0;
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.exchange-request-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.exchange-request-actions button {
+  padding: 7px 9px;
+}
+
+@media (max-width: 850px) {
+  .exchange-identity-panel,
+  .exchange-request-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .component-exchange {
+    gap: 16px;
+    padding: 20px 0 32px;
+  }
+
+  .exchange-panel,
+  .exchange-identity-panel {
+    padding: 16px;
+  }
+
+  .exchange-search-form,
+  .exchange-listing-form {
+    grid-template-columns: 1fr;
+  }
+
+  .exchange-spec-search,
+  .exchange-wide-field {
+    grid-column: auto;
+  }
+
+  .exchange-section-heading {
+    flex-direction: column;
+  }
+
+  .exchange-action,
+  .exchange-create-button {
+    width: 100%;
+  }
+
+  .exchange-request-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,77 @@
+
+[
+  {
+    "id": "LAP_REPURPOSE_SERVER_01",
+    "device_type": "laptop",
+    "title": "Turn an Old Laptop into a Home Server",
+    "category": "repurpose",
+    "skill_level": "intermediate",
+    "estimated_time": "2-3 hours",
+    "tools": ["Working laptop", "Power adapter", "Internet connection", "External storage (optional)"],
+    "safety": [
+      "Do not use a laptop with a swollen or overheating battery.",
+      "Ensure proper ventilation.",
+      "Do not open the power supply."
+    ],
+    "steps": [
+      "Check that the laptop powers on and has no battery swelling or liquid damage.",
+      "Back up important files and securely prepare personal data before repurposing.",
+      "Check RAM, storage capacity and hardware condition.",
+      "Install a suitable lightweight operating system or server software.",
+      "Configure a local network connection and enable only the services you need.",
+      "Test access from another device and monitor temperature and stability."
+    ],
+    "outcome": "A functioning local home server for learning, file sharing or hosting simple services.",
+    "stop_conditions": ["Battery swelling", "Burning smell", "Electrical damage", "Unusual overheating"]
+  },
+  {
+    "id": "LAP_REUSE_SSD_01",
+    "device_type": "laptop",
+    "title": "Reuse an Old Laptop SSD as External Storage",
+    "category": "component_reuse",
+    "skill_level": "beginner",
+    "estimated_time": "30-60 minutes",
+    "tools": ["Compatible SSD enclosure", "Screwdriver (if required)", "Another computer"],
+    "safety": [
+      "Disconnect power before opening the laptop.",
+      "Do not remove a swollen battery yourself.",
+      "Protect the SSD from static electricity.",
+      "Protect personal data before reuse."
+    ],
+    "steps": [
+      "Check whether the laptop contains a removable SSD.",
+      "Identify the SSD type and interface before buying an enclosure.",
+      "Shut down the laptop and disconnect its power source.",
+      "Have the SSD removed by a qualified person if you are unfamiliar with laptop disassembly.",
+      "Place the SSD in a compatible enclosure.",
+      "Connect it to another computer and check its condition and data."
+    ],
+    "outcome": "A potentially reusable external storage device, subject to compatibility and health testing.",
+    "stop_conditions": ["Damaged SSD", "Uncertain compatibility", "Electrical damage"]
+  },
+  {
+    "id": "LAP_COMPONENT_RAM_01",
+    "device_type": "laptop",
+    "title": "Recover and Reuse Laptop RAM",
+    "category": "component_reuse",
+    "skill_level": "intermediate",
+    "estimated_time": "30-45 minutes",
+    "tools": ["Compatible screwdriver", "Anti-static protection", "Compatible computer for testing"],
+    "safety": [
+      "Disconnect power before inspection.",
+      "Never work near a swollen battery.",
+      "Use anti-static precautions.",
+      "Do not force RAM out of its slot."
+    ],
+    "steps": [
+      "Check the laptop model and identify its RAM type.",
+      "Confirm that the laptop is powered off and disconnected.",
+      "Inspect the battery condition before opening the device.",
+      "Locate the RAM modules and release their retaining clips carefully.",
+      "Store recovered RAM in an anti-static package.",
+      "Check compatibility and test the module in a suitable computer."
+    ],
+    "outcome": "Potentially reusable RAM for a compatible laptop, subject to testing.",
+    "stop_conditions": ["Swollen battery", "Corrosion", "Burning smell", "Physical damage"]
+  }
+]

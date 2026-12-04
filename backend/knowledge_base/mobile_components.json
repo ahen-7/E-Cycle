@@ -1,0 +1,113 @@
+
+{
+  "device_type": "mobile",
+  "components": [
+    {
+      "id": "battery",
+      "name": "Battery",
+      "function": "Stores and supplies electrical energy to the phone.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for swelling or deformation",
+        "Check for leakage or corrosion",
+        "Check battery health using suitable equipment"
+      ],
+      "safety_level": "high",
+      "reuse_routes": [
+        "Professional testing",
+        "Compatible replacement in another device"
+      ],
+      "disposal_route": "Authorized battery recycling facility"
+    },
+    {
+      "id": "display",
+      "name": "Display",
+      "function": "Provides visual output and touch interaction.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for cracks",
+        "Test display output",
+        "Test touch functionality"
+      ],
+      "safety_level": "medium",
+      "reuse_routes": [
+        "Replacement screen for a compatible phone",
+        "Component recovery after professional inspection"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "camera",
+      "name": "Camera module",
+      "function": "Captures photographs and videos.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check lens condition",
+        "Test camera functionality",
+        "Verify connector compatibility"
+      ],
+      "safety_level": "medium",
+      "reuse_routes": [
+        "Compatible replacement component",
+        "Electronics learning projects after inspection"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "speaker",
+      "name": "Speaker",
+      "function": "Produces audio output.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Test audio output",
+        "Check physical damage",
+        "Verify connector compatibility"
+      ],
+      "safety_level": "low",
+      "reuse_routes": [
+        "Compatible replacement component",
+        "Electronics learning projects after testing"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "charging_port",
+      "name": "Charging port",
+      "function": "Provides charging and sometimes data connectivity.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check connector damage",
+        "Check corrosion",
+        "Test charging and data connectivity"
+      ],
+      "safety_level": "medium",
+      "reuse_routes": [
+        "Compatible replacement component"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "motherboard",
+      "name": "Motherboard",
+      "function": "Connects and controls the phone's electronic components.",
+      "reuse_potential": "professional_inspection",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for corrosion",
+        "Inspect visible damage",
+        "Test electrical functionality"
+      ],
+      "safety_level": "high",
+      "reuse_routes": [
+        "Professional component-level repair",
+        "Parts recovery by qualified technicians"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    }
+  ]
+}

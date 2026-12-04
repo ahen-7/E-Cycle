@@ -1,0 +1,89 @@
+
+{
+  "faults": [
+    {
+      "category": "Screen",
+      "device_type": "mobile",
+      "possible_components": ["display"],
+      "related_symptoms": ["cracked screen", "no display", "touch not working", "flickering screen"],
+      "inspection_required": true
+    },
+    {
+      "category": "Integrated screen",
+      "device_type": "laptop",
+      "possible_components": ["display"],
+      "related_symptoms": ["black screen", "flickering display", "lines on screen", "dim display"],
+      "inspection_required": true
+    },
+    {
+      "category": "Power/battery",
+      "device_type": "mobile",
+      "possible_components": ["battery", "charging_port", "motherboard"],
+      "related_symptoms": ["battery draining", "phone not charging", "phone shutting down", "not powering on"],
+      "inspection_required": true
+    },
+    {
+      "category": "Power/battery",
+      "device_type": "laptop",
+      "possible_components": ["battery", "motherboard"],
+      "related_symptoms": ["laptop not charging", "battery draining", "laptop not powering on"],
+      "inspection_required": true
+    },
+    {
+      "category": "USB/charging port",
+      "device_type": "mobile",
+      "possible_components": ["charging_port", "motherboard"],
+      "related_symptoms": ["loose charging port", "charging connection intermittent", "USB not working"],
+      "inspection_required": true
+    },
+    {
+      "category": "Ports/slots/connectors",
+      "device_type": "laptop",
+      "possible_components": ["motherboard"],
+      "related_symptoms": ["USB port not working", "HDMI not working", "connector damaged"],
+      "inspection_required": true
+    },
+    {
+      "category": "Storage problem",
+      "device_type": "mobile",
+      "possible_components": ["motherboard"],
+      "related_symptoms": ["storage error", "files inaccessible", "storage not detected"],
+      "inspection_required": true
+    },
+    {
+      "category": "Internal storage",
+      "device_type": "laptop",
+      "possible_components": ["ssd"],
+      "related_symptoms": ["drive not detected", "disk error", "slow file access", "storage failure"],
+      "inspection_required": true
+    },
+    {
+      "category": "Performance",
+      "device_type": "laptop",
+      "possible_components": ["ram", "ssd", "cooling_fan"],
+      "related_symptoms": ["slow laptop", "frequent freezing", "high temperature", "slow startup"],
+      "inspection_required": true
+    },
+    {
+      "category": "Configuration",
+      "device_type": "laptop",
+      "possible_components": ["ram", "ssd"],
+      "related_symptoms": ["insufficient memory", "low storage", "system configuration issue"],
+      "inspection_required": true
+    },
+    {
+      "category": "Camera",
+      "device_type": "mobile",
+      "possible_components": ["camera"],
+      "related_symptoms": ["camera not working", "blurry camera", "camera application crashing"],
+      "inspection_required": true
+    },
+    {
+      "category": "Speaker/amplifier",
+      "device_type": "mobile",
+      "possible_components": ["speaker"],
+      "related_symptoms": ["no sound", "distorted audio", "low speaker volume"],
+      "inspection_required": true
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+
+{
+  "device_type": "mobile",
+  "tutorials": [
+    {
+      "tutorial_id": "MOB_REPURPOSE_CAMERA_01",
+      "title": "Turn an old phone into a security camera",
+      "device_type": "mobile",
+      "pathway_type": "repurpose",
+      "description": "Reuse a functional old smartphone as a camera for monitoring a suitable indoor space.",
+      "difficulty": "Beginner",
+      "estimated_time": "30-45 minutes",
+      "tools": [
+        "Wi-Fi connection",
+        "Compatible phone stand"
+      ],
+      "materials": [
+        "Old smartphone",
+        "Separate viewing device"
+      ],
+      "safety_requirements": [
+        "Do not use a phone with a swollen, damaged or overheating battery.",
+        "Do not leave a phone charging unattended or near flammable materials.",
+        "Use a reputable camera application and secure account credentials.",
+        "Obtain consent before recording people or private spaces."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Check the phone's condition",
+          "instructions": "Check that the phone operates normally and has no visible battery swelling, unusual heat or physical damage.",
+          "completion_criteria": "The phone passes a basic visual and operational check."
+        },
+        {
+          "step_number": 2,
+          "title": "Prepare the phone",
+          "instructions": "Back up personal information, remove personal accounts where appropriate and reset the device if it will be dedicated to camera use.",
+          "completion_criteria": "Personal information and accounts have been appropriately prepared."
+        },
+        {
+          "step_number": 3,
+          "title": "Choose suitable software",
+          "instructions": "Choose a reputable application compatible with the phone and viewing device. Review its permissions and privacy policy.",
+          "completion_criteria": "A suitable application has been selected."
+        },
+        {
+          "step_number": 4,
+          "title": "Configure secure camera access",
+          "instructions": "Follow the application's setup instructions. Use a strong unique password and avoid exposing the camera directly to the public internet.",
+          "completion_criteria": "The camera can be accessed securely from the viewing device."
+        },
+        {
+          "step_number": 5,
+          "title": "Test the camera",
+          "instructions": "Check video quality, connection stability and camera positioning before regular use.",
+          "completion_criteria": "The camera works as expected in a controlled test."
+        }
+      ],
+      "expected_outcome": "A functional old smartphone repurposed as an indoor monitoring camera.",
+      "stop_conditions": [
+        "Stop if the battery is swollen, damaged or overheating.",
+        "Stop if the phone shows electrical damage or an unusual burning smell.",
+        "Seek qualified help if the phone requires internal repair."
+      ]
+    },
+    {
+      "tutorial_id": "MOB_REPURPOSE_MUSIC_01",
+      "title": "Reuse an old phone as an offline music player",
+      "device_type": "mobile",
+      "pathway_type": "repurpose",
+      "description": "Use a functional old smartphone to play locally stored music without relying on it as your primary phone.",
+      "difficulty": "Beginner",
+      "estimated_time": "20-30 minutes",
+      "tools": [
+        "USB cable",
+        "Computer"
+      ],
+      "materials": [
+        "Old smartphone",
+        "Locally stored music files",
+        "Headphones or speaker"
+      ],
+      "safety_requirements": [
+        "Do not use a phone with a swollen, damaged or overheating battery.",
+        "Use trusted software and music files.",
+        "Prepare personal data and remove accounts before handing the phone to someone else."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Inspect the phone",
+          "instructions": "Check the phone's battery, charging port, screen and basic operation.",
+          "completion_criteria": "The phone appears safe for ordinary use."
+        },
+        {
+          "step_number": 2,
+          "title": "Prepare personal data",
+          "instructions": "Back up important information and remove personal accounts that are not needed for this purpose.",
+          "completion_criteria": "Unnecessary personal accounts and information have been addressed."
+        },
+        {
+          "step_number": 3,
+          "title": "Transfer music",
+          "instructions": "Transfer music files you are permitted to use from a computer to the phone.",
+          "completion_criteria": "Music files are available on the phone."
+        },
+        {
+          "step_number": 4,
+          "title": "Set up playback",
+          "instructions": "Open a trusted music player and organise the music into playlists if desired.",
+          "completion_criteria": "The music player recognises the transferred files."
+        },
+        {
+          "step_number": 5,
+          "title": "Test offline playback",
+          "instructions": "Disconnect from the internet and test playback using headphones or a speaker.",
+          "completion_criteria": "Music plays successfully without an internet connection."
+        }
+      ],
+      "expected_outcome": "A functional smartphone reused as a dedicated offline music player.",
+      "stop_conditions": [
+        "Stop if the battery is swollen, damaged or overheating.",
+        "Stop if charging causes unusual heat or electrical symptoms."
+      ]
+    }
+  ]
+}

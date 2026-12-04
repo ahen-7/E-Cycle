@@ -1,0 +1,291 @@
+
+{
+  "explanations": [
+    {
+      "category": "Performance",
+      "device_types": ["laptop"],
+      "title": "Laptop performance problems",
+      "overview": "Performance problems occur when a laptop takes longer than expected to start, open applications or respond to user commands. They can result from software limitations, insufficient memory, storage problems or cooling issues.",
+      "possible_causes": [
+        "Too many applications or background processes running simultaneously.",
+        "Insufficient available RAM for the applications being used.",
+        "Limited storage space or a storage device experiencing problems.",
+        "Excessive heat causing the processor to reduce its speed.",
+        "Outdated software, unwanted applications or operating system problems."
+      ],
+      "indicators": [
+        "Applications take a long time to open.",
+        "The laptop freezes or becomes unresponsive.",
+        "Startup takes longer than usual.",
+        "The laptop becomes slow when several applications are open."
+      ],
+      "inspection_guidance": [
+        "Check available memory and resource usage.",
+        "Check available storage space and storage health.",
+        "Observe whether the cooling fan works properly.",
+        "Check whether the laptop becomes unusually hot.",
+        "Review recently installed applications and software changes."
+      ],
+      "limitations": "Slow performance alone does not establish whether RAM, storage, cooling or software is responsible. Further checks are necessary."
+    },
+    {
+      "category": "Configuration",
+      "device_types": ["laptop"],
+      "title": "System configuration or resource limitations",
+      "overview": "Configuration problems occur when system settings, available memory or storage resources do not adequately support the laptop's workload.",
+      "possible_causes": [
+        "Insufficient installed RAM for the applications being used.",
+        "Very limited available storage space.",
+        "Unsuitable system settings.",
+        "Software or operating system configuration problems."
+      ],
+      "indicators": [
+        "Warnings about insufficient memory.",
+        "Applications fail when resources are limited.",
+        "The system reports low storage space.",
+        "Performance changes after software or settings changes."
+      ],
+      "inspection_guidance": [
+        "Check installed RAM capacity and current memory usage.",
+        "Check available storage space.",
+        "Review system configuration and startup applications.",
+        "Identify whether the device supports compatible memory or storage upgrades."
+      ],
+      "limitations": "A configuration-related prediction does not prove that a physical component is defective."
+    },
+    {
+      "category": "Power/battery",
+      "device_types": ["mobile", "laptop"],
+      "title": "Power supply or battery-related problems",
+      "overview": "Power-related problems affect how a device receives, stores or supplies electrical energy. They may involve the battery, charging connection, power circuitry or external power equipment.",
+      "possible_causes": [
+        "Battery capacity deterioration over time.",
+        "A damaged or incompatible charging cable or adapter.",
+        "A faulty charging connection.",
+        "Problems in the internal power circuitry.",
+        "Battery health or charging management problems."
+      ],
+      "indicators": [
+        "Battery charge decreases unusually quickly.",
+        "The device switches off unexpectedly.",
+        "The device does not charge normally.",
+        "The device does not power on."
+      ],
+      "inspection_guidance": [
+        "Check the charging adapter and cable for visible damage.",
+        "Review battery health using appropriate device diagnostics.",
+        "Inspect the charging connection for damage or corrosion.",
+        "Arrange professional inspection if internal power circuitry may be involved.",
+        "Check for swelling, deformation or unusual heat before any further handling."
+      ],
+      "limitations": "Power-related symptoms can have several causes. A model prediction cannot establish battery health or confirm that the battery is defective. Any swelling, smoke, burning smell or dangerous heat must be handled according to the safety engine."
+    },
+    {
+      "category": "Screen",
+      "device_types": ["mobile"],
+      "title": "Mobile display or touchscreen problems",
+      "overview": "Display problems affect the phone's ability to show visual information or respond to touch. The issue may involve the display panel, touch layer, connectors or supporting circuitry.",
+      "possible_causes": [
+        "Physical damage to the display panel.",
+        "Damage to the touchscreen layer.",
+        "A loose or damaged internal display connection.",
+        "Display-related circuitry problems.",
+        "Software-related display or touch issues."
+      ],
+      "indicators": [
+        "Cracks or visible damage on the screen.",
+        "Touch input does not respond correctly.",
+        "The screen flickers or shows unusual lines.",
+        "The display remains blank despite the device appearing powered on."
+      ],
+      "inspection_guidance": [
+        "Check the display for cracks and visible damage.",
+        "Observe whether touch input works across the screen.",
+        "Check whether display output is stable.",
+        "Arrange professional inspection of internal connectors and circuitry."
+      ],
+      "limitations": "Display symptoms do not establish which internal display component is damaged. Broken glass should not be pressed or handled unnecessarily."
+    },
+    {
+      "category": "Integrated screen",
+      "device_types": ["laptop"],
+      "title": "Laptop display problems",
+      "overview": "Laptop display problems affect the visual output shown on the built-in screen. The cause may involve the display panel, display connection, graphics system or related circuitry.",
+      "possible_causes": [
+        "A damaged display panel.",
+        "A loose or damaged display cable.",
+        "Graphics hardware or driver problems.",
+        "Display backlight problems.",
+        "Other internal electrical or connection faults."
+      ],
+      "indicators": [
+        "A black or blank display.",
+        "Flickering or intermittent display output.",
+        "Lines or unusual patterns on the screen.",
+        "An unusually dim display."
+      ],
+      "inspection_guidance": [
+        "Check the panel for cracks and physical damage.",
+        "Observe whether the display changes when the laptop is moved.",
+        "Check display output using an external monitor if appropriate.",
+        "Arrange professional inspection of internal display connections."
+      ],
+      "limitations": "A display-related prediction does not prove that the panel itself is faulty. Graphics and connection problems may produce similar symptoms."
+    },
+    {
+      "category": "USB/charging port",
+      "device_types": ["mobile"],
+      "title": "Mobile charging port problems",
+      "overview": "The charging port provides a physical connection for power and, on supported devices, data transfer. Damage or connection problems can interrupt charging or connectivity.",
+      "possible_causes": [
+        "Physical damage to the charging connector.",
+        "Dust or debris inside the port.",
+        "Corrosion caused by liquid exposure.",
+        "A damaged internal port assembly.",
+        "Problems with associated power circuitry."
+      ],
+      "indicators": [
+        "The charging cable does not fit securely.",
+        "Charging starts and stops unexpectedly.",
+        "The device does not recognise connected accessories.",
+        "Charging or data transfer works intermittently."
+      ],
+      "inspection_guidance": [
+        "Check the cable and adapter for visible damage.",
+        "Inspect the port visually without inserting sharp objects.",
+        "Look for signs of corrosion or liquid exposure.",
+        "Arrange professional testing of the port and associated circuitry."
+      ],
+      "limitations": "Charging interruptions do not necessarily mean the port itself is defective. Avoid charging if liquid damage, unusual heat or electrical damage is suspected."
+    },
+    {
+      "category": "Ports/slots/connectors",
+      "device_types": ["laptop"],
+      "title": "Laptop port or connector problems",
+      "overview": "Laptop ports and connectors allow external devices, displays and accessories to communicate with the computer. Physical or electrical damage can interrupt these connections.",
+      "possible_causes": [
+        "A physically damaged USB or HDMI port.",
+        "A loose internal connection.",
+        "Corrosion or liquid damage.",
+        "Driver or operating system problems.",
+        "Damage to the motherboard or associated circuitry."
+      ],
+      "indicators": [
+        "USB accessories are not recognised.",
+        "An external display does not connect.",
+        "A connector feels loose.",
+        "A particular port works intermittently."
+      ],
+      "inspection_guidance": [
+        "Test with a known-working compatible accessory.",
+        "Check the port for visible physical damage.",
+        "Check relevant device drivers and system settings.",
+        "Arrange professional inspection if internal electrical damage is suspected."
+      ],
+      "limitations": "A connection problem does not automatically establish motherboard damage. Software and accessory faults should also be considered."
+    },
+    {
+      "category": "Storage problem",
+      "device_types": ["mobile"],
+      "title": "Mobile internal storage problems",
+      "overview": "Internal storage problems can affect the phone's ability to save, access or retrieve applications, files and operating system data.",
+      "possible_causes": [
+        "Insufficient available storage space.",
+        "File system or software errors.",
+        "Internal storage hardware deterioration.",
+        "Problems with storage-related circuitry."
+      ],
+      "indicators": [
+        "Files cannot be accessed.",
+        "The device reports storage errors.",
+        "Applications fail while saving data.",
+        "The device has difficulty recognising its storage."
+      ],
+      "inspection_guidance": [
+        "Check available storage space where the device is accessible.",
+        "Record important data and backup status.",
+        "Review device storage warnings.",
+        "Seek qualified diagnosis if storage hardware failure is suspected."
+      ],
+      "limitations": "Storage symptoms do not establish whether the memory hardware or software is responsible. Data recovery and privacy must be considered before repair or handover."
+    },
+    {
+      "category": "Internal storage",
+      "device_types": ["laptop"],
+      "title": "Laptop internal storage problems",
+      "overview": "Internal storage holds the operating system, applications and personal files. Storage problems can affect startup, file access and overall system reliability.",
+      "possible_causes": [
+        "Storage device deterioration or failure.",
+        "File system errors.",
+        "Loose or damaged storage connections.",
+        "Very limited available storage space.",
+        "Operating system or software problems."
+      ],
+      "indicators": [
+        "The operating system reports disk errors.",
+        "Files become inaccessible.",
+        "The storage drive is not detected.",
+        "File access becomes unusually slow."
+      ],
+      "inspection_guidance": [
+        "Check whether the storage device is detected.",
+        "Review available storage space and drive health information.",
+        "Back up accessible important data.",
+        "Identify the drive interface and compatibility before considering reuse.",
+        "Arrange professional inspection if hardware failure is suspected."
+      ],
+      "limitations": "A storage-related prediction does not confirm physical drive failure. Protect personal data before any storage reuse, replacement or disposal."
+    },
+    {
+      "category": "Camera",
+      "device_types": ["mobile"],
+      "title": "Mobile camera problems",
+      "overview": "Camera problems affect the phone's ability to capture photographs and videos. The cause may involve the camera module, lens, connection or software.",
+      "possible_causes": [
+        "Physical damage to the camera lens or module.",
+        "A damaged internal camera connection.",
+        "Software or application errors.",
+        "Camera sensor malfunction."
+      ],
+      "indicators": [
+        "The camera application crashes.",
+        "Photographs appear blurry.",
+        "The camera does not open.",
+        "The camera image is black or distorted."
+      ],
+      "inspection_guidance": [
+        "Check the camera lens for visible damage.",
+        "Test the camera using an appropriate application.",
+        "Check whether the problem affects all camera modes.",
+        "Arrange professional inspection of the camera module and connector."
+      ],
+      "limitations": "A camera problem does not automatically mean the camera module needs replacement. Software and lens conditions should also be checked."
+    },
+    {
+      "category": "Speaker/amplifier",
+      "device_types": ["mobile"],
+      "title": "Mobile speaker or audio problems",
+      "overview": "Speaker problems affect the phone's ability to produce clear audio. They may involve the speaker unit, connections, audio circuitry or software settings.",
+      "possible_causes": [
+        "Physical damage to the speaker.",
+        "Dust or debris affecting the speaker opening.",
+        "A damaged internal speaker connection.",
+        "Audio settings or software problems.",
+        "Audio circuitry malfunction."
+      ],
+      "indicators": [
+        "No sound comes from the speaker.",
+        "Audio sounds distorted.",
+        "Speaker volume is unusually low.",
+        "Sound cuts in and out."
+      ],
+      "inspection_guidance": [
+        "Check the volume and audio output settings.",
+        "Test different audio sources.",
+        "Check the speaker opening for visible obstruction.",
+        "Arrange professional testing of the speaker and its connection."
+      ],
+      "limitations": "Poor audio quality does not necessarily indicate a defective speaker. Software settings and other audio components may be responsible."
+    }
+  ]
+}

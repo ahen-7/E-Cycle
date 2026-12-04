@@ -1,0 +1,114 @@
+
+{
+  "rules": [
+    {
+      "id": "battery_swelling",
+      "title": "Swollen or deformed battery",
+      "applies_to": ["mobile", "laptop"],
+      "triggers": ["swelling", "bulging", "deformation"],
+      "severity": "critical",
+      "action": "Stop normal use and do not attempt DIY removal or reuse.",
+      "instructions": [
+        "Do not charge or continue using the device.",
+        "Do not press, puncture, bend or crush the battery.",
+        "Keep people away from the damaged device.",
+        "Seek guidance from a qualified battery service professional.",
+        "Arrange appropriate hazardous battery handling and recycling."
+      ],
+      "blocks_diy_recovery": true
+    },
+    
+{
+  "id": "battery_heat",
+  "title": "Possible battery overheating",
+  "applies_to": ["mobile", "laptop"],
+  "triggers": [
+    "battery overheating",
+    "battery overheated",
+    "battery too hot",
+    "battery getting hot",
+    "battery heating up"
+  ],
+  "severity": "critical",
+  "action": "Stop using and charging the device. Arrange professional battery inspection.",
+  "instructions": [
+    "Do not continue charging or operating the device.",
+    "Do not handle a swollen, smoking or actively overheating battery.",
+    "Keep away from heat and flammable materials if safe to do so.",
+    "Seek professional battery inspection.",
+    "If there is smoke or fire, move away and contact emergency services."
+  ],
+  "blocks_diy_recovery": true
+}
+,
+    {
+      "id": "liquid_damage",
+      "title": "Liquid-damaged electronics",
+      "applies_to": ["mobile", "laptop"],
+      "triggers": ["water damage", "liquid damage", "liquid spill"],
+      "severity": "high",
+      "action": "Avoid powering or charging the device until it has been professionally assessed.",
+      "instructions": [
+        "Disconnect external power if safe to do so.",
+        "Do not switch on the device to test it.",
+        "Do not use heat to dry internal components.",
+        "Seek qualified inspection before component recovery."
+      ],
+      "blocks_diy_recovery": true
+    },
+    {
+  "id": "electrical_damage",
+  "title": "Possible electrical or fire hazard",
+  "applies_to": ["mobile", "laptop"],
+  "triggers": [
+    "burning smell",
+    "smoke",
+    "sparks",
+    "short circuit",
+    "burnt circuit",
+    "electrical damage"
+  ],
+  "severity": "critical",
+  "action": "Stop using and charging the device. Move away if there is smoke, fire or active sparking.",
+  "instructions": [
+    "Stop operating and charging the device.",
+    "Do not touch exposed electrical parts.",
+    "Do not attempt to open or repair the device.",
+    "If there is smoke or fire, move away and contact emergency services.",
+    "Arrange inspection by a qualified technician before any recovery activity."
+  ],
+  "blocks_diy_recovery": true
+},
+    {
+      "id": "broken_display",
+      "title": "Broken or cracked display",
+      "applies_to": ["mobile", "laptop"],
+      "triggers": ["broken screen", "cracked display", "shattered screen"],
+      "severity": "medium",
+      "action": "Avoid touching exposed glass and arrange safe inspection.",
+      "instructions": [
+        "Do not press damaged glass.",
+        "Keep the device away from children.",
+        "Use a qualified technician for display removal and replacement.",
+        "Check for additional internal damage."
+      ],
+      "blocks_diy_recovery": false
+    },
+    {
+      "id": "data_privacy",
+      "title": "Personal data protection before handover",
+      "applies_to": ["mobile", "laptop"],
+      "triggers": ["recycling", "resale", "repair handover", "component recovery"],
+      "severity": "high",
+      "action": "Protect personal information before handing over a device.",
+      "instructions": [
+        "Back up important information.",
+        "Sign out of personal accounts and remove device locks where appropriate.",
+        "Use a device-appropriate data sanitisation process.",
+        "Verify sanitisation before resale or recycling where possible.",
+        "If the device cannot be powered on, seek secure professional data destruction."
+      ],
+      "blocks_diy_recovery": false
+    }
+  ]
+}

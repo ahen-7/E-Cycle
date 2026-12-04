@@ -1,0 +1,132 @@
+
+{
+  "device_type": "laptop",
+  "components": [
+    {
+      "id": "battery",
+      "name": "Battery",
+      "function": "Supplies electrical power to the laptop.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for swelling or deformation",
+        "Check for leakage or corrosion",
+        "Check battery health using suitable equipment"
+      ],
+      "safety_level": "high",
+      "reuse_routes": [
+        "Professional testing",
+        "Compatible replacement in another laptop"
+      ],
+      "disposal_route": "Authorized battery recycling facility"
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "function": "Provides temporary memory for running applications.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check physical condition",
+        "Identify DDR generation",
+        "Verify capacity and motherboard compatibility",
+        "Test memory functionality"
+      ],
+      "safety_level": "low",
+      "reuse_routes": [
+        "Compatible laptop memory upgrade",
+        "Parts recovery for another compatible laptop"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "ssd",
+      "name": "SSD or storage drive",
+      "function": "Stores the operating system, applications and user data.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check physical condition",
+        "Test drive health",
+        "Identify SATA or NVMe interface",
+        "Verify capacity and compatibility"
+      ],
+      "safety_level": "medium",
+      "reuse_routes": [
+        "Compatible laptop storage upgrade",
+        "External storage using a suitable enclosure after data sanitisation"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "display",
+      "name": "Display panel",
+      "function": "Displays visual output from the laptop.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for cracks and dead pixels",
+        "Test display output",
+        "Verify connector and panel compatibility"
+      ],
+      "safety_level": "medium",
+      "reuse_routes": [
+        "Compatible laptop screen replacement",
+        "Display projects with a suitable controller board"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "function": "Provides text and command input.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Test individual keys",
+        "Check ribbon cable",
+        "Verify model compatibility"
+      ],
+      "safety_level": "low",
+      "reuse_routes": [
+        "Compatible laptop keyboard replacement"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "cooling_fan",
+      "name": "Cooling fan",
+      "function": "Moves air to help control internal temperature.",
+      "reuse_potential": "conditional",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check fan blades",
+        "Test rotation and noise",
+        "Verify connector compatibility"
+      ],
+      "safety_level": "low",
+      "reuse_routes": [
+        "Compatible laptop cooling system replacement"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    },
+    {
+      "id": "motherboard",
+      "name": "Motherboard",
+      "function": "Connects and controls the laptop's major electronic components.",
+      "reuse_potential": "professional_inspection",
+      "inspection_required": true,
+      "inspection_checks": [
+        "Check for corrosion and physical damage",
+        "Inspect power circuitry",
+        "Test electrical functionality"
+      ],
+      "safety_level": "high",
+      "reuse_routes": [
+        "Professional component-level repair",
+        "Parts recovery by qualified technicians"
+      ],
+      "disposal_route": "Authorized electronic waste recycler"
+    }
+  ]
+}

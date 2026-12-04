@@ -1,0 +1,150 @@
+
+{
+  "pathways": [
+    {
+      "id": "screen_damage",
+      "fault_categories": ["Screen", "Integrated screen"],
+      "device_types": ["mobile", "laptop"],
+      "pathways": [
+        {
+          "type": "repair",
+          "title": "Repair or replace the display",
+          "description": "Have the display inspected and replace it if repair is not practical.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "component_reuse",
+          "title": "Recover the working display",
+          "description": "A functional display may be reused in a compatible device after testing.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "recycling",
+          "title": "Recycle damaged display components",
+          "description": "Send unusable display components to an authorized e-waste recycler.",
+          "requires_inspection": false,
+          "professional_help": false
+        }
+      ]
+    },
+    {
+      "id": "battery_problem",
+      "fault_categories": ["Power/battery"],
+      "device_types": ["mobile", "laptop"],
+      "pathways": [
+        {
+          "type": "repair",
+          "title": "Get the battery professionally tested",
+          "description": "Check battery health and determine whether replacement is needed.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "component_reuse",
+          "title": "Recover a usable battery",
+          "description": "A battery may only be reused after professional safety and compatibility testing.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "recycling",
+          "title": "Recycle the battery responsibly",
+          "description": "Send unusable batteries through an appropriate authorized battery collection or recycling channel.",
+          "requires_inspection": false,
+          "professional_help": false
+        }
+      ]
+    },
+    {
+      "id": "storage_problem",
+      "fault_categories": ["Storage problem", "Internal storage"],
+      "device_types": ["mobile", "laptop"],
+      "pathways": [
+        {
+          "type": "repair",
+          "title": "Check storage health",
+          "description": "Inspect the storage device and determine whether repair or replacement is possible.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "component_reuse",
+          "title": "Reuse compatible storage",
+          "description": "A functional storage device may be reused after data sanitisation and compatibility checks.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "recycling",
+          "title": "Recycle unusable storage",
+          "description": "Use an authorized e-waste recycler and ensure appropriate data destruction.",
+          "requires_inspection": false,
+          "professional_help": false
+        }
+      ]
+    },
+    {
+      "id": "performance_problem",
+      "fault_categories": ["Performance", "Configuration"],
+      "device_types": ["mobile", "laptop"],
+      "pathways": [
+        {
+          "type": "repair",
+          "title": "Improve device performance",
+          "description": "Check software, storage usage, background processes and hardware condition.",
+          "requires_inspection": true,
+          "professional_help": false
+        },
+        {
+          "type": "repurpose",
+          "title": "Give the device a second life",
+          "description": "Consider a suitable alternative use after checking device compatibility and security.",
+          "requires_inspection": true,
+          "professional_help": false,
+          "ideas": [
+            "Use an old phone as a dedicated offline music player.",
+            "Repurpose a compatible phone as a security camera.",
+            "Use an old laptop as a lightweight home server."
+          ]
+        },
+        {
+          "type": "recycling",
+          "title": "Recycle if restoration is impractical",
+          "description": "Recover reusable components and send the remaining device to an authorized recycler.",
+          "requires_inspection": true,
+          "professional_help": true
+        }
+      ]
+    },
+    {
+      "id": "charging_problem",
+      "fault_categories": ["USB/charging port", "Ports/slots/connectors"],
+      "device_types": ["mobile", "laptop"],
+      "pathways": [
+        {
+          "type": "repair",
+          "title": "Inspect the charging connection",
+          "description": "Check the cable, adapter, port and power circuitry before deciding on repair.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "component_reuse",
+          "title": "Recover compatible port components",
+          "description": "A working port assembly may be reused in a compatible device after inspection.",
+          "requires_inspection": true,
+          "professional_help": true
+        },
+        {
+          "type": "recycling",
+          "title": "Recycle unusable parts",
+          "description": "Send damaged electronic components to an authorized e-waste recycler.",
+          "requires_inspection": false,
+          "professional_help": false
+        }
+      ]
+    }
+  ]
+}
