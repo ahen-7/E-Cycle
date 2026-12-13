@@ -221,7 +221,7 @@ export default function EWasteGuide({ onOpenPrivacy }) {
               </span>
               <h2>{guidance.title}</h2>
             </div>
-            <span className="ewaste-classified">Classified</span>
+            <span className="ewaste-classified">Rule-based guidance</span>
           </section>
 
           {guidance.battery_alert && (
@@ -253,6 +253,77 @@ export default function EWasteGuide({ onOpenPrivacy }) {
               </ul>
             </section>
           ))}
+
+          <section className="ewaste-assessment">
+            <h3>Possible issue and hazards</h3>
+            <p>
+              This selection describes a possible issue, not a confirmed
+              diagnosis or safety inspection.
+            </p>
+            <div className="ewaste-guidance-grid">
+              <GuidanceList
+                title="Possible issue"
+                items={guidance.possible_issues}
+              />
+              <GuidanceList title="Potential hazards" items={guidance.hazards} />
+            </div>
+          </section>
+
+          {guidance.recommended_pathway && (
+            <section
+              className={`ewaste-pathway ${
+                guidance.recommended_pathway.type === "professional_handover"
+                  ? "is-professional"
+                  : guidance.recommended_pathway.type === "cautious_handling"
+                    ? "is-cautious"
+                    : "is-user-preparation"
+              }`}
+              aria-labelledby="ewaste-pathway-title"
+            >
+              <div className="ewaste-pathway-heading">
+                <div>
+                  <span className="ewaste-pathway-label">
+                    Recommended pathway
+                  </span>
+                  <h2 id="ewaste-pathway-title">
+                    {guidance.recommended_pathway.title}
+                  </h2>
+                </div>
+                <span className="ewaste-pathway-type">
+                  {guidance.recommended_pathway.type === "professional_handover"
+                    ? "Qualified handling"
+                    : guidance.recommended_pathway.type === "cautious_handling"
+                      ? "Use caution"
+                      : "Conditional preparation"}
+                </span>
+              </div>
+              <p className="ewaste-pathway-reason">
+                {guidance.recommended_pathway.reason}
+              </p>
+              <div className="ewaste-guidance-grid">
+                <GuidanceList
+                  title="What you can safely do"
+                  items={guidance.recommended_pathway.steps}
+                />
+                <GuidanceList
+                  title="What not to do"
+                  items={guidance.recommended_pathway.what_not_to_do}
+                />
+                <GuidanceList
+                  title="Temporary storage"
+                  items={guidance.recommended_pathway.temporary_storage}
+                />
+                <GuidanceList
+                  title="Potentially recoverable materials"
+                  items={guidance.recommended_pathway.recoverable_materials}
+                />
+                <GuidanceList
+                  title="Recycling and handover"
+                  items={guidance.recommended_pathway.recycling_handover}
+                />
+              </div>
+            </section>
+          )}
 
           <div className="ewaste-guidance-grid">
             <section className="ewaste-guidance-section">

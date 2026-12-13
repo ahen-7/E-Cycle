@@ -215,6 +215,240 @@ _ITEM_RECOVERY = {
 }
 
 
+def _recommended_pathway(item_type, problem, problem_label, issue):
+    user_preparation = (
+        problem == "normal" and item_type == "cables_accessories"
+    )
+    if user_preparation:
+        steps_by_type = {
+            "mobile_phone": [
+                "Proceed only if the phone is cool, dry and visibly intact, with no swelling, leakage, smoke, exposed wiring or other concern.",
+                "Back up important data and prepare accounts using the Data Privacy module; remove only a SIM or memory card designed to detach without opening the phone.",
+                "Keep the phone intact. Do not remove its battery or separate internal parts.",
+                "Check with a locally authorised e-waste provider that it accepts phones and ask how it handles batteries and storage."
+            ],
+            "laptop": [
+                "Proceed only if the laptop is cool, dry and visibly intact, with no swelling, leakage, smoke, exposed wiring or other concern.",
+                "Back up important data and prepare accounts using the Data Privacy module; remove only external accessories or cards designed to detach safely.",
+                "Keep the laptop, battery and storage intact. Do not open the case or power adapter.",
+                "Check with a locally authorised e-waste provider that it accepts laptops and ask how it handles batteries and storage media."
+            ],
+            "charger_adapter": [
+                "Proceed only if the adapter, casing, plug and cable are intact, cool and dry, with no fraying, exposed wire, sparks or unusual smell.",
+                "Disconnect it from the mains only if that can be done without touching a damaged or exposed area.",
+                "Keep the adapter intact and separate from loose cables and batteries; do not open it or recover materials at home.",
+                "Use an authorised electronics collection route that explicitly accepts small electrical items."
+            ],
+            "cables_accessories": [
+                "Proceed only with an intact, cool, dry item that has no frayed insulation, exposed conductors, corrosion, damaged connector or battery warning signs.",
+                "Disconnect it from equipment if safe; sort intact cables by connector type, label the group if useful and keep electronic accessories separate from loose batteries.",
+                "Remove only parts specifically designed to detach without tools. Do not cut, strip, burn or open the item.",
+                "Check that an authorised electronics or cable collection route accepts the sorted item."
+            ]
+        }
+        return {
+            "type": "safe_user_led_preparation",
+            "title": "Safe user-led preparation",
+            "reason": (
+                "No specific problem was selected. This is conditional preparation guidance, "
+                "not confirmation that the item is safe or defect-free."
+            ),
+            "steps": steps_by_type[item_type],
+            "what_not_to_do": [
+                "Do not dismantle electronics, open power supplies, extract raw materials or attempt chemical recycling.",
+                "Do not cut or strip cable insulation to recover conductors.",
+                "Do not use household rubbish or ordinary mixed recycling for e-waste.",
+                "Stop and switch to professional handover guidance if any damage, heat, moisture, exposed wiring or battery concern is found."
+            ],
+            "temporary_storage": [
+                "Keep only visibly intact items dry, cool and away from damage while arranging handover."
+            ],
+            "recoverable_materials": [
+                "Recyclers may recover suitable metals, plastics and electronic components using appropriate processes; this does not mean they should be separated at home."
+            ],
+            "recycling_handover": [
+                "Confirm accepted item types and local authorisation directly with the receiving facility; this guide does not verify or endorse a recycler."
+            ]
+        }
+
+    professional_problems = {
+        "battery_damaged",
+        "battery_swollen",
+        "battery_leaking",
+        "battery_overheating",
+        "battery_smoking",
+        "phone_water_damage",
+        "laptop_water_damage",
+        "phone_overheating",
+        "laptop_overheating",
+        "adapter_frayed_cable",
+        "adapter_exposed_wires",
+        "adapter_damaged_connector",
+        "adapter_overheating",
+        "adapter_sparks",
+        "adapter_damaged_casing",
+        "accessory_frayed_insulation",
+        "accessory_exposed_conductors",
+        "item_hazard"
+    }
+    professional = (
+        problem in professional_problems
+        or problem in _BATTERY_PROBLEM_LABELS
+        or item_type == "charger_adapter" and problem != "normal"
+    )
+    if not professional:
+        if problem in ("phone_cracked_screen", "laptop_display_damage"):
+            reason = (
+                "A cracked display can have sharp edges. No battery or "
+                "electrical hazard was selected, but the device is not inspected."
+            )
+            steps = [
+                "Avoid touching loose glass or pressing the damaged display.",
+                "Identify the device externally and note the damage; do not open the screen or device.",
+                "Arrange a qualified repair assessment or e-waste handover. Stop if heat, swelling, smoke or exposed wiring is noticed."
+            ]
+            storage = [
+                "Keep it powered off and undisturbed in a dry place if safe to move; avoid pressure on the screen."
+            ]
+        elif problem == "accessory_not_working":
+            reason = (
+                "No visible damage was selected, but an internal fault cannot "
+                "be ruled out from the reported keyboard, mouse or accessory symptom."
+            )
+            steps = [
+                "Disconnect it from equipment if safe and identify its make/model externally.",
+                "Limit checks to its exterior and detachable connectors; do not open or electrically test it.",
+                "Ask a repair or e-waste provider about repair, reuse or collection. Stop if heat, smoke, smell or exposed wiring appears."
+            ]
+            storage = [
+                "Keep it disconnected, dry and undisturbed. If it contains a built-in battery, leave it intact and ask the receiving provider for instructions."
+            ]
+        elif item_type == "battery":
+            reason = (
+                "Battery chemistry and condition are not established. Do not "
+                "assume a battery is safe based on appearance or category."
+            )
+            steps = [
+                "Identify the battery label or chemistry externally without opening or testing it.",
+                "Do not remove or alter the battery; ask a battery collection provider how to prepare it.",
+                "Stop and seek professional handling if it is damaged, hot, swollen, leaking, smoking or uncertain."
+            ]
+            storage = [
+                "Follow the battery collection provider's instructions. Do not move a hot, leaking, smoking or swollen battery without qualified direction."
+            ]
+        else:
+            reason = (
+                "The selected condition is not by itself a confirmed hazard, "
+                "but the item is not inspected and safe handling is not established."
+            )
+            steps = [
+                "Limit handling to external identification and a visual check from a safe distance.",
+                "Do not repair, open or dismantle the item; record the selected condition.",
+                "Ask a qualified repair or e-waste provider about the next step. Stop if heat, moisture, smoke, odour or exposed wiring is noticed."
+            ]
+            storage = [
+                "Keep it dry and undisturbed only if cool and safe to move. Ask a provider for advice if uncertain."
+            ]
+
+        return {
+            "type": "cautious_handling",
+            "title": "Cautious Handling",
+            "reason": reason,
+            "steps": steps,
+            "what_not_to_do": list(issue["avoid"]) + [
+                "Do not dismantle the item or attempt home-based material extraction.",
+                "Do not put e-waste in household rubbish or ordinary mixed recycling."
+            ],
+            "temporary_storage": storage,
+            "recoverable_materials": [
+                "A qualified provider can assess recoverable materials; do not remove components yourself."
+            ],
+            "recycling_handover": [
+                "Ask a locally authorised e-waste provider whether it accepts this item and condition; this guide does not verify a recycler."
+            ]
+        }
+
+    problem_text = " ".join(
+        [problem_label, *issue["possible_issues"], *issue["hazards"]]
+    ).casefold()
+    if item_type == "battery" or problem in _BATTERY_PROBLEM_LABELS:
+        reason = (
+            "Battery recycling requires chemistry- and condition-appropriate handling. "
+            "Use a qualified battery or hazardous-waste route."
+        )
+        steps = [
+            "Stop using and charging the battery; do not test it to confirm a fault.",
+            "Keep people away and do not touch, remove or move a hot, smoking, leaking or swollen battery.",
+            "Contact a qualified battery service provider or local hazardous-waste authority and disclose the exact condition before any handover.",
+            "If it is smoking or burning, move away and contact emergency services."
+        ]
+        storage = [
+            "Do not transport a hot, smoking or leaking battery. For a cool damaged battery, ask the qualified receiving provider for specific temporary storage and transfer instructions before moving it."
+        ]
+    elif any(term in problem_text for term in (
+        "water", "liquid", "wet", "damp"
+    )):
+        reason = (
+            "Liquid exposure can affect internal circuits and batteries even "
+            "when the exterior appears dry; safety cannot be confirmed visually."
+        )
+        steps = [
+            "Stop using the device. Disconnect external power only if it is safe to do so.",
+            "Keep it switched off; do not power it on to test whether it works.",
+            "Arrange assessment or handover through a qualified electronics service and disclose the liquid exposure."
+        ]
+        storage = [
+            "Keep the unpowered item in a dry place only if it is cool and safe to move; if it is hot, smoking or visibly battery-damaged, move away and seek qualified guidance."
+        ]
+    elif item_type == "charger_adapter" or any(term in problem_text for term in (
+        "wire", "conductor", "sparks", "overheat", "frayed", "electrical"
+    )):
+        reason = (
+            "The selected condition can expose live conductors or indicate an "
+            "electrical fault with shock or fire risk."
+        )
+        steps = [
+            "Stop using the item and keep people away from exposed or damaged areas.",
+            "Disconnect from mains power only if safe without touching damaged wiring; otherwise move away and get qualified help.",
+            "Do not reconnect or test it. Tell the receiving qualified electronics handler exactly what was observed."
+        ]
+        storage = [
+            "Do not handle or move an item that is sparking, hot, smoking or still connected unsafely. Ask a qualified handler how it should be isolated and handed over."
+        ]
+    else:
+        reason = (
+            "The selected condition indicates damage or a possible internal "
+            "hazard that cannot be assessed safely from this classification."
+        )
+        steps = [
+            "Stop using the item and disconnect external power only if safe.",
+            "Do not open, test or dismantle it; seek qualified assessment.",
+            "Tell the receiving service or authorised e-waste provider the selected condition and any visible signs."
+        ]
+        storage = [
+            "If it is cool and safe to move, keep it dry and undisturbed while arranging qualified advice. Do not move it if hot, smoking, leaking or electrically unsafe."
+        ]
+
+    return {
+        "type": "professional_handover",
+        "title": "Professional handover required",
+        "reason": reason,
+        "steps": steps,
+        "what_not_to_do": list(issue["avoid"]) + [
+            "Do not put e-waste or batteries in household rubbish or ordinary mixed recycling.",
+            "Do not open hazardous components or attempt home-based material extraction."
+        ],
+        "temporary_storage": storage,
+        "recoverable_materials": [
+            "A qualified recovery or recycling provider can assess materials after safe inspection; do not dismantle the item to retrieve them."
+        ],
+        "recycling_handover": [
+            "Contact a locally authorised specialist or e-waste facility that accepts this item and condition before transport.",
+            "Disclose the selected problem and follow the receiving provider's specific packaging, storage and transfer directions."
+        ]
+    }
+
+
 _PROBLEM_OPTIONS = {
     "mobile_phone": [
         ("normal", "No specific problem reported"),
@@ -262,6 +496,7 @@ _PROBLEM_OPTIONS = {
     "cables_accessories": [
         ("normal", "No specific problem reported"),
         ("damaged", "Other visible damage"),
+        ("accessory_not_working", "Keyboard, mouse or accessory not working (no visible damage)"),
         ("accessory_broken_connector", "Broken connector"),
         ("accessory_frayed_insulation", "Frayed insulation"),
         ("accessory_exposed_conductors", "Exposed conductors"),
@@ -578,6 +813,28 @@ _PROBLEM_GUIDANCE = {
         next_steps=("Select a specific visible problem if known, otherwise request an assessment.",),
         avoid=("Do not test, dismantle or continue using visibly damaged electrical equipment.",),
         handover_preparation=("Describe the visible damage to the receiving service or facility.",)
+    ),
+    "accessory_not_working": _problem(
+        "A keyboard, mouse or accessory that does not work may have a connection, setting, wear or internal fault; this selection does not confirm a diagnosis.",
+        ("No visible damage was reported, but an internal fault cannot be ruled out from this selection alone.",),
+        ("Disconnect it from the device if safe and inspect only its exterior and labels.",),
+        ("A repair provider can assess repair or reuse; do not open the accessory.",),
+        next_steps=("Record the make/model and symptom, then ask an appropriate repair or e-waste provider about next steps.",),
+        avoid=("Do not open, probe, force connectors or continue using it if heat, smoke, smell or exposed wiring appears.",)
+    ),
+    "item_uncertain": _problem(
+        "The condition is unknown or ambiguous, so this guide cannot establish whether the item is safe.",
+        ("A hidden battery or electrical issue cannot be ruled out without qualified assessment.",),
+        ("Limit handling to external identification and stop if any damage, heat, moisture, odour or exposed wiring is noticed.",),
+        next_steps=("Ask a qualified repair or e-waste provider to assess the item before repair, reuse or dismantling.",),
+        avoid=("Do not open, test or dismantle the item; do not place it in household waste.",)
+    ),
+    "item_hazard": _problem(
+        "Smoke, a burning smell, exposed wiring or signs of electrical failure may indicate an immediate hazard; this guide cannot diagnose the cause.",
+        ("Electric shock, fire or harmful fumes may be possible.",),
+        ("Stop using the item, keep people away and move away if there is smoke or active sparking.",),
+        next_steps=("Seek qualified help. Contact emergency services if there is fire or active smoke.",),
+        avoid=("Do not reconnect, touch exposed wiring, open the item or attempt repair.",)
     )
 }
 
@@ -596,6 +853,28 @@ _LEGACY_CONDITIONS = {
     "leaking": "battery_leaking",
     "overheating": "battery_overheating",
     "smoking": "battery_smoking"
+}
+
+_UNCERTAIN_CONDITIONS = {
+    "unknown",
+    "uncertain",
+    "ambiguous",
+    "not_sure",
+    "unsure"
+}
+
+_HAZARDOUS_CONDITIONS = {
+    "burning_smell",
+    "smoke",
+    "exposed_wiring",
+    "electrical_failure",
+    "sparking"
+}
+
+_EXTRA_PROBLEM_LABELS = {
+    "item_uncertain": "Condition unknown or uncertain",
+    "item_hazard": "Possible electrical hazard",
+    "accessory_not_working": "Keyboard, mouse or accessory not working (no visible damage)"
 }
 
 _SAFETY_ENGINE_PHRASES = {
@@ -655,10 +934,18 @@ def classify_ewaste(item_type, condition="normal"):
     problem_key = _LEGACY_CONDITIONS.get(requested_problem, requested_problem)
     if requested_problem == "damaged" and selected_type == "battery":
         problem_key = "battery_damaged"
+    elif requested_problem in _UNCERTAIN_CONDITIONS:
+        problem_key = "item_uncertain"
+    elif requested_problem in _HAZARDOUS_CONDITIONS:
+        problem_key = "item_hazard"
 
     allowed_problems = {value for value, _ in _PROBLEM_OPTIONS[selected_type]}
     legacy_battery_problem = problem_key in _BATTERY_PROBLEM_LABELS
-    if problem_key not in allowed_problems and not legacy_battery_problem:
+    if (
+        problem_key not in allowed_problems
+        and not legacy_battery_problem
+        and problem_key not in _EXTRA_PROBLEM_LABELS
+    ):
         raise ValueError(
             f"Problem '{condition}' is not available for {_ITEM_TYPES[selected_type]['title']}."
         )
@@ -667,6 +954,7 @@ def classify_ewaste(item_type, condition="normal"):
     problem_label = (
         problem_labels.get(problem_key)
         or _BATTERY_PROBLEM_LABELS.get(problem_key)
+        or _EXTRA_PROBLEM_LABELS.get(problem_key)
         or "No specific problem reported"
     )
     if problem_key == "normal":
@@ -708,6 +996,13 @@ def classify_ewaste(item_type, condition="normal"):
                 safety_phrase
             )["safety_warnings"]
 
+    recommended_pathway = _recommended_pathway(
+        selected_type,
+        problem_key,
+        problem_label,
+        issue
+    )
+
     return {
         "status": "classified",
         "item_type": selected_type,
@@ -718,6 +1013,7 @@ def classify_ewaste(item_type, condition="normal"):
         "possible_issues": issue["possible_issues"],
         "hazards": details["hazards"] + issue["hazards"],
         "safe_handling": details["safe_handling"] + issue["safe_handling"],
+        "recommended_pathway": recommended_pathway,
         "repair_reuse": recovery["repair_reuse"] + issue["repair_reuse"],
         "component_recovery": (
             recovery["component_recovery"] + issue["component_recovery"]

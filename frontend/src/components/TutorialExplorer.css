@@ -27,7 +27,7 @@
 
 .tutorial-filter-panel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(160px, 1fr)) auto;
+  grid-template-columns: minmax(220px, 360px);
   align-items: end;
   gap: 15px;
   padding: 22px;
@@ -72,6 +72,73 @@
 .tutorial-submit:disabled {
   cursor: wait;
   opacity: 0.65;
+}
+
+.tutorial-pathways {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.tutorial-pathways h2 {
+  margin: 0 0 5px;
+  color: #284c38;
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+}
+
+.tutorial-pathways > div:first-child p {
+  margin: 0;
+  color: #718078;
+  font-size: 12px;
+}
+
+.tutorial-pathway-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tutorial-pathway-card {
+  display: flex;
+  min-height: 116px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 17px;
+  border: 1px solid #dfe8e0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #284c38;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.tutorial-pathway-card:hover,
+.tutorial-pathway-card.is-selected {
+  border-color: #6ca27a;
+  background: #f0f7f1;
+  transform: translateY(-1px);
+}
+
+.tutorial-pathway-card.is-selected {
+  box-shadow: inset 0 0 0 1px #6ca27a;
+}
+
+.tutorial-pathway-card span {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tutorial-pathway-card small {
+  color: #65756a;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.tutorial-refine-panel {
+  grid-template-columns: minmax(220px, 360px) auto;
+  justify-content: start;
 }
 
 .tutorial-state {
@@ -320,7 +387,7 @@
 }
 
 @media (max-width: 900px) {
-  .tutorial-filter-panel {
+  .tutorial-pathway-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -338,6 +405,14 @@
   .tutorial-filter-panel {
     grid-template-columns: 1fr;
     padding: 17px;
+  }
+
+  .tutorial-pathway-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-pathway-card {
+    min-height: 0;
   }
 
   .tutorial-submit {

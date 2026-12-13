@@ -165,6 +165,8 @@
 }
 
 .ewaste-result-heading,
+.ewaste-assessment,
+.ewaste-pathway,
 .ewaste-guidance-section,
 .ewaste-awareness,
 .ewaste-authorisation-notice,
@@ -187,6 +189,115 @@
   color: #193d2d;
   font-family: 'Manrope', sans-serif;
   font-size: 22px;
+}
+
+.ewaste-assessment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8faf8;
+}
+
+.ewaste-assessment > h3 {
+  margin: 0;
+  color: #284c38;
+  font-size: 15px;
+}
+
+.ewaste-assessment > p,
+.ewaste-pathway-reason {
+  margin: 0;
+  color: #5f7065;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ewaste-pathway {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-left: 5px solid #6c985e;
+  background: #f5faf2;
+}
+
+.ewaste-pathway.is-professional {
+  border-color: #b9362f;
+  background: #fff5f2;
+}
+
+.ewaste-pathway.is-cautious {
+  border-color: #c28a2b;
+  background: #fff9ec;
+}
+
+.ewaste-pathway-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ewaste-pathway-label {
+  color: #526b4c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.is-professional .ewaste-pathway-label {
+  color: #963f35;
+}
+
+.is-cautious .ewaste-pathway-label {
+  color: #8a641c;
+}
+
+.ewaste-pathway-heading h2 {
+  margin: 5px 0 0;
+  color: #284c38;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+}
+
+.is-professional .ewaste-pathway-heading h2 {
+  color: #8d302a;
+}
+
+.is-cautious .ewaste-pathway-heading h2 {
+  color: #76551a;
+}
+
+.ewaste-pathway-type {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #e4efdf;
+  color: #44613c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.is-professional .ewaste-pathway-type {
+  background: #f8dfda;
+  color: #8d302a;
+}
+
+.is-cautious .ewaste-pathway-type {
+  background: #f4e7c7;
+  color: #76551a;
+}
+
+.ewaste-pathway .ewaste-guidance-section {
+  border-color: rgba(100, 120, 100, 0.16);
+}
+
+.is-professional .ewaste-pathway .ewaste-guidance-section {
+  border-color: #efd6d1;
+}
+
+.is-cautious .ewaste-pathway .ewaste-guidance-section {
+  border-color: #eee0be;
 }
 
 .ewaste-item-condition,
@@ -348,6 +459,10 @@
 
   .ewaste-result-heading {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ewaste-pathway-heading {
     flex-direction: column;
   }
 

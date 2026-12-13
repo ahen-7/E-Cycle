@@ -2,12 +2,27 @@ import { useState } from "react";
 import API from "../api";
 import "./TutorialExplorer.css";
 
-const outcomes = [
-  { value: "all", label: "Show all options" },
-  { value: "repair", label: "Repair" },
-  { value: "repurpose", label: "Repurpose into something useful" },
-  { value: "component reuse", label: "Recover reusable components" },
-  { value: "recycling", label: "Responsible recycling" }
+const pathways = [
+  {
+    value: "repair",
+    label: "Repair",
+    description: "Start with safe, non-invasive checks and know when to stop."
+  },
+  {
+    value: "repurpose",
+    label: "Repurpose",
+    description: "Find a second use for a functional device."
+  },
+  {
+    value: "component reuse",
+    label: "Component recovery",
+    description: "Explore compatible reuse or professional recovery options."
+  },
+  {
+    value: "recycling",
+    label: "Responsible recycling",
+    description: "Prepare a device for an appropriate local e-waste handover."
+  }
 ];
 
 function TutorialList({ items, emptyLabel }) {
@@ -55,7 +70,7 @@ function TutorialSteps({ steps }) {
 export default function TutorialExplorer() {
   const [deviceType, setDeviceType] = useState("mobile");
   const [skillLevel, setSkillLevel] = useState("beginner");
-  const [intendedOutcome, setIntendedOutcome] = useState("all");
+  const [intendedOutcome, setIntendedOutcome] = useState("");
   const [tutorials, setTutorials] = useState([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -65,6 +80,7 @@ export default function TutorialExplorer() {
 
   async function findTutorials(event) {
     event.preventDefault();
+    if (!intendedOutcome) return;
     setLoading(true);
     setError("");
     setMessage("");
@@ -73,10 +89,10 @@ export default function TutorialExplorer() {
 
     const requestBody = {
       device_type: deviceType,
-      skill_level: skillLevel
+      intended_outcome: intendedOutcome
     };
-    if (intendedOutcome !== "all") {
-      requestBody.intended_outcome = intendedOutcome;
+    if (intendedOutcome !== "recycling") {
+      requestBody.skill_level = skillLevel;
     }
 
     try {
@@ -128,7 +144,7 @@ export default function TutorialExplorer() {
       <header className="tutorial-heading">
         <div>
           <span className="explorer-eyebrow">SECOND-LIFE EXPLORER</span>
-          <h1>Tutorial recommendations</h1>
+          <h1>Second-life &amp; recovery pathways</h1>
           <p>
             Find practical next steps for repair, reuse, component recovery or
             responsible recycling.
@@ -141,43 +157,70 @@ export default function TutorialExplorer() {
           Device
           <select
             value={deviceType}
-            onChange={(event) => setDeviceType(event.target.value)}
+            onChange={(event) => {
+              setDeviceType(event.target.value);
+              setIntendedOutcome("");
+              setTutorials([]);
+              setMessage("");
+              setError("");
+              setHasSearched(false);
+              setExpandedTutorial(null);
+            }}
           >
             <option value="mobile">Mobile</option>
             <option value="laptop">Laptop</option>
           </select>
         </label>
-
-        <label>
-          Skill level
-          <select
-            value={skillLevel}
-            onChange={(event) => setSkillLevel(event.target.value)}
-          >
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
-          </select>
-        </label>
-
-        <label>
-          Intended outcome
-          <select
-            value={intendedOutcome}
-            onChange={(event) => setIntendedOutcome(event.target.value)}
-          >
-            {outcomes.map((outcome) => (
-              <option key={outcome.value} value={outcome.value}>
-                {outcome.label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <button className="primary-button tutorial-submit" disabled={loading}>
-          {loading ? "Finding tutorials..." : "Find tutorials"}
-        </button>
       </form>
+
+      <section className="tutorial-pathways" aria-labelledby="tutorial-pathway-heading">
+        <div>
+          <h2 id="tutorial-pathway-heading">Choose a recovery pathway</h2>
+          <p>Select one pathway to see guidance for your device.</p>
+        </div>
+        <div className="tutorial-pathway-grid">
+          {pathways.map((pathway) => (
+            <button
+              type="button"
+              key={pathway.value}
+              className={`tutorial-pathway-card${intendedOutcome === pathway.value ? " is-selected" : ""}`}
+              aria-pressed={intendedOutcome === pathway.value}
+              onClick={() => {
+                setIntendedOutcome(pathway.value);
+                setTutorials([]);
+                setMessage("");
+                setError("");
+                setHasSearched(false);
+                setExpandedTutorial(null);
+              }}
+            >
+              <span>{pathway.label}</span>
+              <small>{pathway.description}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {intendedOutcome && (
+        <form className="tutorial-filter-panel tutorial-refine-panel" onSubmit={findTutorials}>
+          {intendedOutcome !== "recycling" && (
+            <label>
+              Skill level
+              <select
+                value={skillLevel}
+                onChange={(event) => setSkillLevel(event.target.value)}
+              >
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+          )}
+          <button className="primary-button tutorial-submit" disabled={loading}>
+            {loading ? "Finding guidance..." : "Show recommendations"}
+          </button>
+        </form>
+      )}
 
       {error && (
         <p className="tutorial-state tutorial-error" role="alert">
@@ -202,7 +245,7 @@ export default function TutorialExplorer() {
           <span aria-hidden="true">◎</span>
           <h2>No tutorials found</h2>
           <p>
-            Try a different device or outcome to see the available options.
+            Try another device or pathway to see the available guidance.
           </p>
         </div>
       )}
@@ -211,7 +254,7 @@ export default function TutorialExplorer() {
         <div className="tutorial-empty">
           <span aria-hidden="true">↻</span>
           <h2>Ready to explore?</h2>
-          <p>Choose your preferences and find a suitable tutorial.</p>
+          <p>Choose a device and one of the four pathways above.</p>
         </div>
       )}
 
@@ -250,6 +293,28 @@ export default function TutorialExplorer() {
                 {tutorial.description && (
                   <p className="tutorial-description">{tutorial.description}</p>
                 )}
+
+                {tutorial.issue && (
+                  <div className="tutorial-card-section">
+                    <h3>Issue covered</h3>
+                    <p className="tutorial-description">{tutorial.issue}</p>
+                  </div>
+                )}
+
+                {tutorial.compatibility && (
+                  <div className="tutorial-card-section">
+                    <h3>Compatibility</h3>
+                    <p className="tutorial-description">{tutorial.compatibility}</p>
+                  </div>
+                )}
+
+                {Array.isArray(tutorial.component_candidates) &&
+                  tutorial.component_candidates.length > 0 && (
+                    <div className="tutorial-card-section">
+                      <h3>Components to discuss with a recovery provider</h3>
+                      <TutorialList items={tutorial.component_candidates} />
+                    </div>
+                  )}
 
                 <div className="tutorial-card-section">
                   <h3>Tools</h3>
