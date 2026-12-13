@@ -6,8 +6,14 @@
     "title": "Turn an Old Laptop into a Home Server",
     "category": "repurpose",
     "skill_level": "intermediate",
+    "difficulty": "Intermediate",
     "estimated_time": "2-3 hours",
-    "tools": ["Working laptop", "Power adapter", "Internet connection", "External storage (optional)"],
+    "required_skills": [
+      "Use operating-system setup and basic local-network settings.",
+      "Understand account access, updates and basic device ventilation."
+    ],
+    "tools": ["Internet connection", "External storage (optional)"],
+    "materials": ["Functional laptop", "Compatible power adapter"],
     "safety": [
       "Do not use a laptop with a swollen or overheating battery.",
       "Ensure proper ventilation.",

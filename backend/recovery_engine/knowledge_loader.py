@@ -40,6 +40,11 @@ def load_knowledge_base():
     return knowledge
 
 
+def load_repair_tutorials():
+    """Load problem-specific Feature 3 repair guidance."""
+    return load_json("repair_tutorials.json")
+
+
 if __name__ == "__main__":
     knowledge = load_knowledge_base()
 

@@ -9,6 +9,9 @@
       "pathway_type": "repurpose",
       "description": "Reuse a functional old smartphone as a camera for monitoring a suitable indoor space.",
       "difficulty": "Beginner",
+      "required_skills": [
+        "Use normal smartphone settings and review an app's permissions and privacy information."
+      ],
       "estimated_time": "30-45 minutes",
       "tools": [
         "Wi-Fi connection",
@@ -70,6 +73,9 @@
       "pathway_type": "repurpose",
       "description": "Use a functional old smartphone to play locally stored music without relying on it as your primary phone.",
       "difficulty": "Beginner",
+      "required_skills": [
+        "Use normal phone controls and transfer files using a computer's standard file tools."
+      ],
       "estimated_time": "20-30 minutes",
       "tools": [
         "USB cable",

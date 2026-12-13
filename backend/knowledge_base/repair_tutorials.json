@@ -1,0 +1,377 @@
+{
+  "mobile": [
+    {
+      "id": "MOB_REPAIR_SOFTWARE_PERFORMANCE_01",
+      "problem_id": "software_performance",
+      "pathway_type": "repair",
+      "title": "Troubleshoot slow or unresponsive phone software",
+      "issue": "Slow performance or controls that respond intermittently",
+      "what_you_will_learn": "How to record the symptom, safely restart a responsive phone, use normal update settings and verify whether the symptom changes.",
+      "difficulty": "Beginner-friendly",
+      "safety_classification": "beginner_friendly",
+      "required_skills": [
+        "Use the phone's normal controls and Settings app."
+      ],
+      "estimated_time": "10-20 minutes",
+      "tools": [
+        "Phone settings"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not begin if the phone is wet, unusually hot, swollen, smoking, has exposed wiring or smells burnt.",
+        "Save any work that is open. Do not share passwords or unlock codes."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Record what is slow",
+          "instructions": "Write down which screen, app or normal action is slow, what you expected to happen and when it started. Do not install a diagnostic or cleaner app.",
+          "completion_criteria": "You have a short symptom note without private account details."
+        },
+        {
+          "step_number": 2,
+          "title": "Restart using normal controls",
+          "instructions": "If the phone responds and is cool and dry, use its on-screen power menu to restart it. Do not force the phone open or repeatedly press controls if it remains unresponsive.",
+          "completion_criteria": "The phone has restarted normally, or you stopped because it did not respond."
+        },
+        {
+          "step_number": 3,
+          "title": "Use the phone's built-in update screen",
+          "instructions": "Open the phone's Settings app and use its normal software-update screen to see whether an update is offered. Follow only the phone maker's on-screen instructions; do not install third-party firmware or updates.",
+          "completion_criteria": "You know whether the built-in settings report an available update; no unsupported software was installed."
+        },
+        {
+          "step_number": 4,
+          "title": "Repeat the original action once",
+          "instructions": "Open the same app or screen and repeat the action you recorded. Note whether it responds normally, is still slow or shows a new message.",
+          "completion_criteria": "The result is recorded for the same action that first showed the symptom."
+        }
+      ],
+      "verification": [
+        "Compare the repeated action with the original symptom note.",
+        "If the same delay or unresponsive behavior remains, treat the basic check as unsuccessful; it has not diagnosed the cause."
+      ],
+      "if_problem_persists": "Stop further troubleshooting and contact the phone maker or a qualified repair provider. Do not factory-reset the phone or erase data as a trial fix.",
+      "expected_outcome": "A documented, non-invasive software check and a clear next step; no hardware fault is diagnosed.",
+      "safety_requirements": [
+        "Do not open the phone, remove internal parts or install unknown repair tools.",
+        "Do not reset or erase the phone unless data is backed up and you have made a deliberate, informed decision."
+      ],
+      "stop_conditions": [
+        "Stop immediately for swelling, unusual heat, smoke, liquid exposure, exposed wiring or a burning smell.",
+        "Stop if the phone will not respond to normal controls or the next step would require opening it."
+      ],
+      "professional_repair_necessary": "Arrange qualified repair if the phone remains unresponsive, the symptom persists after these basic checks or internal inspection is suggested."
+    },
+    {
+      "id": "MOB_REPAIR_CHARGING_EXTERNAL_CHECK_01",
+      "problem_id": "charging_issue",
+      "pathway_type": "repair",
+      "title": "Troubleshoot phone charging equipment externally",
+      "issue": "Phone does not charge reliably",
+      "what_you_will_learn": "How to check external charging equipment without probing the phone's port or attempting internal repair.",
+      "difficulty": "Beginner-friendly",
+      "safety_classification": "beginner_friendly",
+      "required_skills": [
+        "Visually check external equipment without touching damaged areas."
+      ],
+      "estimated_time": "5-10 minutes",
+      "tools": [
+        "Undamaged compatible cable and adapter, if available"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not charge or connect a phone or accessory that is wet, unusually hot, swollen, smoking, frayed, sparking or visibly damaged.",
+        "If equipment is already connected and there is heat, smoke, sparking or exposed wiring, move away and seek appropriate help; do not touch the damaged area."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Look over the disconnected accessories",
+          "instructions": "With the cable and adapter disconnected from power, look at the cable insulation, adapter casing and connector ends. Do not handle any exposed conductor, bent connector or wet part, and do not open the adapter.",
+          "completion_criteria": "You have identified whether any external part looks frayed, exposed, wet, cracked, discoloured or otherwise damaged."
+        },
+        {
+          "step_number": 2,
+          "title": "Confirm equipment compatibility",
+          "instructions": "Only if the phone and accessories are cool, dry and visibly intact, read the adapter or phone maker's compatibility information. Do not use an adapter whose compatibility or condition is uncertain.",
+          "completion_criteria": "You have an undamaged accessory identified by its maker as compatible, or you stop without connecting it."
+        },
+        {
+          "step_number": 3,
+          "title": "Make one supervised charging check",
+          "instructions": "If the phone and compatible accessories remain cool, dry and undamaged, connect them normally while staying present. Do not insert a tool or object into the charging port. Stop immediately for heat, smell, sparks, smoke or unusual sound.",
+          "completion_criteria": "The normal charging indicator appears without any warning sign, or you disconnect only if it is safe and stop."
+        },
+        {
+          "step_number": 4,
+          "title": "Record the result",
+          "instructions": "Note whether the normal charging indicator appeared and whether the problem returned. Do not repeat the check if it failed or any warning sign occurred.",
+          "completion_criteria": "The result is recorded and no repeated or invasive test was attempted."
+        }
+      ],
+      "verification": [
+        "A normal charging indicator during the single supervised check is the only result to record; it does not confirm the phone or battery is defect-free.",
+        "If charging is still unreliable, do not continue testing."
+      ],
+      "if_problem_persists": "Stop using the suspect accessories and arrange a qualified assessment of the phone and charging equipment.",
+      "expected_outcome": "External charging equipment is checked without probing or opening the phone; no fault is diagnosed.",
+      "safety_requirements": [
+        "Never charge a swollen, wet, unusually hot or damaged phone.",
+        "Do not use damaged, incompatible or uncertain charging equipment."
+      ],
+      "stop_conditions": [
+        "Stop for heat, sparks, smoke, burning smell, liquid exposure, swelling or visible electrical damage.",
+        "Stop if the charging port appears damaged or the check would require inserting a tool or opening the phone."
+      ],
+      "professional_repair_necessary": "Use a qualified repair provider if the port, phone or battery may need inspection or the problem continues."
+    },
+    {
+      "id": "MOB_REPAIR_PERSISTENT_SOFTWARE_01",
+      "problem_id": "persistent_software_problem",
+      "pathway_type": "repair",
+      "title": "Handle a phone software problem that persists",
+      "issue": "Software problem remains after basic settings checks",
+      "what_you_will_learn": "How to prepare useful information for official support while avoiding data-erasing or unsupported firmware procedures.",
+      "difficulty": "Intermediate",
+      "safety_classification": "intermediate",
+      "required_skills": [
+        "Use built-in settings and understand that reset or firmware actions can affect data."
+      ],
+      "estimated_time": "10-15 minutes",
+      "tools": [
+        "Phone settings"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not continue if the phone is wet, unusually hot, swollen, smoking or electrically damaged.",
+        "Do not share passwords, unlock codes, one-time passcodes or private data in a symptom report."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Write a concise symptom report",
+          "instructions": "Record the exact screen or app involved, the message shown, when the issue began and whether it happens every time. Include only information needed to describe the issue.",
+          "completion_criteria": "The issue can be described without sharing account credentials or private content."
+        },
+        {
+          "step_number": 2,
+          "title": "Review only built-in status information",
+          "instructions": "If the phone is responsive, use its normal Settings screens to note whether a system update is offered. Do not install firmware from another source, change advanced settings or erase data.",
+          "completion_criteria": "Any update notice is recorded and no advanced or third-party procedure is attempted."
+        },
+        {
+          "step_number": 3,
+          "title": "Prepare for official support",
+          "instructions": "Contact the phone maker or a qualified repair provider with the symptom report. Ask before any reset or data-affecting step, and explain if the data is important.",
+          "completion_criteria": "The next action is agreed with an appropriate support provider before any data-changing procedure."
+        }
+      ],
+      "verification": [
+        "This tutorial verifies only that the symptom has been documented and support has been contacted; it does not repair or diagnose the phone."
+      ],
+      "if_problem_persists": "Leave the phone unchanged and follow official support advice. Do not try factory resets, unofficial firmware or data-erasing steps as experiments.",
+      "expected_outcome": "A useful, privacy-conscious report for qualified software or repair support.",
+      "safety_requirements": [
+        "Do not share passwords, unlock codes or one-time passcodes.",
+        "Do not install untrusted firmware or diagnostic tools."
+      ],
+      "stop_conditions": [
+        "Stop before any reset, firmware change or procedure that could erase data.",
+        "Stop if the device has heat, moisture, battery or electrical warning signs."
+      ],
+      "professional_repair_necessary": "Seek qualified support when basic checks fail, data-preserving work is required or internal inspection is suggested."
+    }
+  ],
+  "laptop": [
+    {
+      "id": "LAP_REPAIR_SLOW_PERFORMANCE_01",
+      "problem_id": "software_performance",
+      "pathway_type": "repair",
+      "title": "Troubleshoot slow laptop performance safely",
+      "issue": "Laptop is slow during normal software use",
+      "what_you_will_learn": "How to record a reproducible slow task, restart through the operating system, review built-in update and storage status, and verify the same task afterward.",
+      "difficulty": "Beginner-friendly",
+      "safety_classification": "beginner_friendly",
+      "required_skills": [
+        "Save files and use the operating system's normal Settings and restart controls."
+      ],
+      "estimated_time": "15-25 minutes",
+      "tools": [
+        "Laptop's built-in Settings app"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not begin if the laptop is wet, unusually hot, smoking, has exposed wiring or a swollen battery.",
+        "Save open work. Keep the laptop on a stable surface with its vents unobstructed."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Describe one slow task",
+          "instructions": "Write down the app or normal task that is slow, what you expected to happen and approximately when the slowdown occurs. Avoid recording passwords or private file contents.",
+          "completion_criteria": "You have one repeatable task to compare before and after the checks."
+        },
+        {
+          "step_number": 2,
+          "title": "Restart through the operating system",
+          "instructions": "Save work, then choose Restart from the laptop's normal operating-system power menu. Do not hold the power button to force a shutdown unless the maker's instructions say to do so for an unresponsive system.",
+          "completion_criteria": "The laptop has restarted normally, or you stopped because it would not respond."
+        },
+        {
+          "step_number": 3,
+          "title": "Review built-in update and storage status",
+          "instructions": "Open the operating system's Settings app. Read the built-in system update status and storage-availability screen if present. Use only the operating system maker's normal update process; do not delete files or install third-party cleaners as part of this check.",
+          "completion_criteria": "Any offered update or low-storage notice is recorded; no files are removed and no untrusted tool is installed."
+        },
+        {
+          "step_number": 4,
+          "title": "Repeat the same task once",
+          "instructions": "After the restart, open the same app and repeat the task from step 1 once. Record whether it is improved, unchanged or worse.",
+          "completion_criteria": "The before-and-after result is recorded for the same task."
+        }
+      ],
+      "verification": [
+        "Compare the same task after restart with your original note.",
+        "If it remains slow, treat the basic software check as unsuccessful; it does not establish a hardware diagnosis."
+      ],
+      "if_problem_persists": "Stop changing settings and contact the operating system maker, app provider or a qualified repair provider. Do not reinstall the operating system or erase files as a trial fix.",
+      "expected_outcome": "A limited, non-invasive software check and a documented result; no hardware fault is diagnosed.",
+      "safety_requirements": [
+        "Do not open the laptop, battery compartment or power adapter.",
+        "Do not alter firmware, remove personal files or install unknown repair tools."
+      ],
+      "stop_conditions": [
+        "Stop for battery swelling, unusual heat, liquid exposure, smoke, sparks, exposed wiring or a burning smell.",
+        "Stop if the operating system will not start or further checks require opening the laptop."
+      ],
+      "professional_repair_necessary": "Arrange qualified assessment if performance remains poor, the laptop cannot start or any internal or data-recovery work is required."
+    },
+    {
+      "id": "LAP_REPAIR_SOFTWARE_TROUBLESHOOTING_01",
+      "problem_id": "software_troubleshooting",
+      "pathway_type": "repair",
+      "title": "Troubleshoot a laptop app using its normal controls",
+      "issue": "One app reports an error or stops responding",
+      "what_you_will_learn": "How to record an app-specific error, retry it safely after a normal restart, check its official update route and confirm whether the same action still fails.",
+      "difficulty": "Beginner-friendly",
+      "safety_classification": "beginner_friendly",
+      "required_skills": [
+        "Save work and use the app's normal window and update controls."
+      ],
+      "estimated_time": "10-20 minutes",
+      "tools": [
+        "Laptop's normal operating-system and app controls"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not begin if the laptop is wet, unusually hot, smoking, has exposed wiring or a swollen battery.",
+        "Save files in the app if it still responds; do not share private file contents or account credentials."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Record the app error",
+          "instructions": "Write the app's name, the action that caused the problem and the exact non-private error text. Do not download a proposed fix from an unknown website.",
+          "completion_criteria": "The app and failing action can be identified without recording private data."
+        },
+        {
+          "step_number": 2,
+          "title": "Close and reopen the app normally",
+          "instructions": "If the app responds, save your work and close it using its normal Close or Exit command. Open it again from the usual app launcher and repeat the same action once. Do not force-close the whole system or repeatedly retry if it remains frozen.",
+          "completion_criteria": "The same action either works or reproduces the error once."
+        },
+        {
+          "step_number": 3,
+          "title": "Use the app provider's update route",
+          "instructions": "If the app opens normally, use its built-in update screen or consult the app provider's official support instructions. Do not install unofficial patches, remove system files or change advanced settings.",
+          "completion_criteria": "You have checked the official update/support route without installing an untrusted fix."
+        },
+        {
+          "step_number": 4,
+          "title": "Verify the result",
+          "instructions": "Repeat the same app action once and note whether it works or the same error returns. Do not repeat this test if the laptop becomes hot, smells unusual or shows electrical symptoms.",
+          "completion_criteria": "The app result is documented and no further invasive troubleshooting was attempted."
+        }
+      ],
+      "verification": [
+        "The same app action works normally, or the same error is recorded for support.",
+        "A successful retry does not prove that the underlying issue is permanently resolved."
+      ],
+      "if_problem_persists": "Stop and contact the app provider or a qualified support provider with the error text. Do not reinstall, reset or delete app data unless the provider explains the effects and your important data is backed up.",
+      "expected_outcome": "A safe app-level check and a useful error report; no hardware fault is diagnosed.",
+      "safety_requirements": [
+        "Use only the app provider's official update and support routes.",
+        "Do not open the laptop, power adapter or battery compartment."
+      ],
+      "stop_conditions": [
+        "Stop if the laptop becomes unusually hot, wet, smoky, electrically damaged or has a swollen battery.",
+        "Stop before deleting data, reinstalling software or changing system/firmware settings."
+      ],
+      "professional_repair_necessary": "Seek qualified support if the operating system is affected, the app issue persists or any hardware warning appears."
+    },
+    {
+      "id": "LAP_REPAIR_CHARGING_EXTERNAL_CHECK_01",
+      "problem_id": "charging_issue",
+      "pathway_type": "repair",
+      "title": "Troubleshoot laptop power equipment externally",
+      "issue": "Laptop does not charge reliably",
+      "what_you_will_learn": "How to make a limited external check of a compatible adapter without opening it or probing the laptop's power port.",
+      "difficulty": "Beginner-friendly",
+      "safety_classification": "beginner_friendly",
+      "required_skills": [
+        "Visually check external equipment without touching damaged areas."
+      ],
+      "estimated_time": "5-10 minutes",
+      "tools": [
+        "Undamaged adapter identified as compatible with the laptop"
+      ],
+      "materials": [],
+      "preparation_safety_checks": [
+        "Do not use a laptop with a swollen battery or a wet, unusually hot, smoking or visibly damaged laptop or adapter.",
+        "If there are sparks, exposed wiring or a burning smell, move away and do not touch the equipment."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Check the adapter while disconnected",
+          "instructions": "When it is safe to disconnect, unplug the adapter by its plug body. Look at the cable insulation, casing and connector for cuts, exposed wire, cracks, scorching or moisture. Do not open the adapter or touch a damaged area.",
+          "completion_criteria": "You can tell whether the external adapter appears intact without opening or handling damaged parts."
+        },
+        {
+          "step_number": 2,
+          "title": "Confirm adapter compatibility",
+          "instructions": "Read the adapter label and laptop maker's documentation. Use it only if the adapter is undamaged and explicitly compatible; do not guess based on connector shape alone.",
+          "completion_criteria": "The adapter is confirmed compatible from its label or the laptop maker's information, or you stop without connecting it."
+        },
+        {
+          "step_number": 3,
+          "title": "Make one supervised power check",
+          "instructions": "If the laptop, port and adapter are cool, dry and visibly intact, connect them normally while remaining present. Do not insert anything into the port and do not open the adapter. Stop immediately for heat, sparks, smoke, smell or unusual sound.",
+          "completion_criteria": "The laptop shows its normal charging indicator without warning signs, or you stop."
+        },
+        {
+          "step_number": 4,
+          "title": "Record the result",
+          "instructions": "Note whether the normal charging indicator appeared. If it did not, or charging is intermittent, do not repeat the test or try another uncertain adapter.",
+          "completion_criteria": "The result is recorded and no internal or repeated test was attempted."
+        }
+      ],
+      "verification": [
+        "A normal charging indicator during the single supervised check is the result to record; it does not certify the battery or adapter.",
+        "If charging still fails or is intermittent, stop."
+      ],
+      "if_problem_persists": "Arrange qualified assessment of the laptop and adapter. Do not open the adapter, probe the port or attempt battery repair.",
+      "expected_outcome": "External power equipment is checked without opening or diagnosing internal components.",
+      "safety_requirements": [
+        "Use only an undamaged adapter confirmed compatible with the laptop.",
+        "Do not use a laptop with a swollen, wet or unusually hot battery."
+      ],
+      "stop_conditions": [
+        "Stop for swelling, unusual heat, smoke, sparks, burning smell, liquid exposure or exposed wiring.",
+        "Stop if the port or adapter is damaged or the check would require opening equipment."
+      ],
+      "professional_repair_necessary": "Seek qualified repair if the port, battery or internal power system may need inspection or the problem continues."
+    }
+  ]
+}

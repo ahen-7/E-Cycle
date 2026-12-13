@@ -1,6 +1,9 @@
 """Tutorial retrieval and recommendation for E-CYCLE devices."""
 
-from recovery_engine.knowledge_loader import load_knowledge_base
+from recovery_engine.knowledge_loader import (
+    load_knowledge_base,
+    load_repair_tutorials,
+)
 
 
 _OUTCOME_TERMS = {
@@ -16,41 +19,85 @@ _OUTCOME_TERMS = {
     "recycling": ("recycl", "disposal", "e-waste"),
 }
 
+_REPAIR_PROBLEMS = {
+    "mobile": {
+        "software_performance": "Slow or unresponsive software",
+        "persistent_software_problem": "Software problem persists after basic checks",
+        "charging_issue": "Charging problem",
+        "cracked_screen": "Cracked or damaged screen",
+        "water_damage": "Water or liquid damage",
+        "camera_speaker_issue": "Camera or speaker failure",
+        "overheating": "Overheating",
+        "battery_swelling": "Swollen battery",
+        "exposed_wiring": "Exposed wiring or electrical damage",
+        "other": "Other or uncertain problem",
+    },
+    "laptop": {
+        "boot_failure": "Boot failure",
+        "software_performance": "Slow or unresponsive software",
+        "software_troubleshooting": "Single app or software error",
+        "display_damage": "Display damage",
+        "keyboard_failure": "Keyboard failure",
+        "fan_overheating": "Fan problem or overheating",
+        "water_damage": "Water or liquid damage",
+        "charging_issue": "Charging problem",
+        "ssd_ram_issue": "SSD or RAM problem",
+        "battery_swelling": "Swollen battery",
+        "exposed_wiring": "Exposed wiring or electrical damage",
+        "other": "Other or uncertain problem",
+    },
+}
+
+_PROFESSIONAL_ONLY_PROBLEMS = {
+    "cracked_screen",
+    "water_damage",
+    "camera_speaker_issue",
+    "overheating",
+    "battery_swelling",
+    "exposed_wiring",
+    "boot_failure",
+    "display_damage",
+    "keyboard_failure",
+    "fan_overheating",
+    "ssd_ram_issue",
+}
+
+_HAZARDOUS_SYMPTOM_TERMS = (
+    "swollen",
+    "leak",
+    "smoke",
+    "overheat",
+    "unusually hot",
+    "hot to touch",
+    "burning smell",
+    "burnt",
+    "water damage",
+    "liquid damage",
+    "water",
+    "liquid",
+    "wet",
+    "exposed wire",
+    "exposed wiring",
+    "exposed conductor",
+    "spark",
+    "fire",
+    "electric shock",
+    "short circuit",
+    "power supply",
+    "power adapter",
+    "electrical",
+    "electrical damage",
+    "electrical hazard",
+    "frayed",
+    "corrosion",
+    "bent pin",
+    "hissing",
+    "crackling",
+    "battery",
+)
+
 _DEVICE_PATHWAY_GUIDANCE = {
     "mobile": {
-        "repair": {
-            "id": "MOB_REPAIR_SAFE_CHECKS_01",
-            "pathway_type": "repair",
-            "title": "Safely assess common phone problems",
-            "issue": "Charging, performance or unresponsive-control symptoms",
-            "description": (
-                "Non-invasive checks for a phone that appears safe to use; "
-                "symptoms are not a confirmed diagnosis."
-            ),
-            "difficulty": "Beginner",
-            "estimated_time": "15-30 minutes",
-            "tools": ["Phone settings", "Undamaged compatible cable and adapter, if needed"],
-            "materials": [],
-            "steps": [
-                "Check that the phone is cool, dry, not swollen and has no exposed or sharp damage. Stop and seek qualified help if any check fails.",
-                "Write down the symptom and when it occurs, such as charging, startup, audio or performance. Do not open the phone.",
-                "For a software-only issue, save important work, restart using the phone's normal controls and check the manufacturer-provided system and app updates.",
-                "For charging symptoms, use only undamaged, compatible equipment and stop immediately if there is heat, sparking, smell or a loose/damaged port.",
-                "Recheck the original symptom once. If it persists or the phone needs internal work, arrange qualified repair."
-            ],
-            "expected_outcome": (
-                "A safe initial assessment and a clear decision about whether "
-                "qualified repair is needed."
-            ),
-            "safety_requirements": [
-                "Do not charge or use a hot, wet, swollen or visibly damaged phone.",
-                "Do not share passwords, unlock codes or one-time passcodes with a repairer."
-            ],
-            "stop_conditions": [
-                "Stop for battery swelling, leakage, unusual heat, smoke, liquid exposure or exposed wiring.",
-                "Stop if the checks require opening the phone or removing an internal part."
-            ]
-        },
         "component reuse": {
             "id": "MOB_COMPONENT_ASSESSMENT_01",
             "pathway_type": "component_reuse",
@@ -123,39 +170,6 @@ _DEVICE_PATHWAY_GUIDANCE = {
         }
     },
     "laptop": {
-        "repair": {
-            "id": "LAP_REPAIR_SAFE_CHECKS_01",
-            "pathway_type": "repair",
-            "title": "Safely assess common laptop problems",
-            "issue": "Startup, performance or external power symptoms",
-            "description": (
-                "Non-invasive checks for a laptop that appears safe to use; "
-                "symptoms are not a confirmed diagnosis."
-            ),
-            "difficulty": "Beginner",
-            "estimated_time": "15-30 minutes",
-            "tools": ["Laptop settings", "Undamaged compatible power adapter, if needed"],
-            "materials": [],
-            "steps": [
-                "Check that the laptop is cool, dry and has no swollen battery, exposed wiring or visible electrical damage. Stop if anything is unsafe.",
-                "Record the symptom and when it occurs, such as startup, display, keyboard, fan or charging. Do not open the case or power adapter.",
-                "For a software-only issue, save work, restart through the operating system and check system updates and available storage using the installed settings.",
-                "For power symptoms, use only an undamaged compatible adapter. Stop immediately for unusual heat, sparks, smell or a damaged connector.",
-                "Recheck the original symptom once. If it persists or requires internal work, arrange qualified repair."
-            ],
-            "expected_outcome": (
-                "A safe initial assessment and a clear decision about whether "
-                "qualified repair is needed."
-            ),
-            "safety_requirements": [
-                "Keep vents clear and do not use a laptop with a swollen, wet or unusually hot battery.",
-                "Do not open a mains power adapter or share account passwords with a technician."
-            ],
-            "stop_conditions": [
-                "Stop for battery swelling, leakage, unusual heat, smoke, liquid exposure, sparks or exposed wiring.",
-                "Stop if the checks require opening the laptop or removing an internal part."
-            ]
-        },
         "recycling": {
             "id": "LAP_RECYCLING_PREP_01",
             "pathway_type": "recycling",
@@ -244,6 +258,26 @@ def _skill_rank(tutorial, skill_level):
     return 0
 
 
+def _canonical_skill_level(skill_level):
+    normalized = _normalize(skill_level)
+    if normalized in ("beginner", "beginner friendly"):
+        return "beginner"
+    if normalized in ("intermediate", "advanced"):
+        return normalized
+    return None
+
+
+def _tutorial_skill_level(tutorial):
+    level = _normalize(
+        tutorial.get("skill_level", tutorial.get("difficulty", ""))
+    )
+    if level in ("beginner", "beginner friendly"):
+        return "beginner"
+    if level in ("intermediate", "advanced"):
+        return level
+    return None
+
+
 def _additional_pathway_tutorials(device_type, intended_outcome):
     outcome = _normalize(intended_outcome or "")
     device = _normalize(device_type)
@@ -264,13 +298,164 @@ def _additional_pathway_tutorials(device_type, intended_outcome):
     }.get(outcome, outcome)
     return [
         _DEVICE_PATHWAY_GUIDANCE[device][outcome]
-    ] if outcome in ("repair", "recycling") else []
+    ] if outcome == "recycling" else []
 
 
-def recommend_tutorials(device_type, skill_level=None, intended_outcome=None):
+def _repair_recommendation(
+    device_type,
+    problem,
+    skill_level,
+    symptom_description,
+):
+    allowed_problems = _REPAIR_PROBLEMS[device_type]
+    if not problem:
+        return {
+            "tutorials": [],
+            "message": "Select a device problem to find matching repair guidance.",
+            "problem_options": [
+                {"value": value, "label": label}
+                for value, label in allowed_problems.items()
+            ],
+        }
+
+    problem_id = _normalize(problem).replace(" ", "_")
+    if problem_id not in allowed_problems:
+        raise ValueError(
+            f"problem must be a supported {device_type} repair problem."
+        )
+
+    problem_label = allowed_problems[problem_id]
+    symptom_text = _normalize(symptom_description or "")
+    hazardous_symptom = any(
+        term in symptom_text for term in _HAZARDOUS_SYMPTOM_TERMS
+    )
+    professional_only = (
+        problem_id in _PROFESSIONAL_ONLY_PROBLEMS or hazardous_symptom
+    )
+
+    if professional_only:
+        tutorial = {
+            "id": f"{device_type.upper()}_REPAIR_PROFESSIONAL_{problem_id}",
+            "device_type": device_type,
+            "pathway_type": "repair",
+            "problem_id": problem_id,
+            "issue": problem_label,
+            "title": f"Professional repair required: {problem_label}",
+            "description": (
+                "The selected problem or reported symptom indicates a possible "
+                "hazard or internal fault. "
+                "This is handover guidance, not a DIY repair tutorial."
+            ),
+            "what_you_will_learn": (
+                "Why this condition should be assessed by a qualified repair "
+                "provider and which warning signs to report."
+            ),
+            "difficulty": "Professional-only",
+            "safety_classification": "professional_only",
+            "required_skills": ["Qualified repair professional."],
+            "estimated_time": "Assessment required",
+            "tools": [],
+            "materials": [],
+            "preparation_safety_checks": [
+                "Do not use, charge or handle the item if it is hot, smoking, leaking, swollen, wet or has exposed wiring.",
+                "Move away and seek appropriate help if there is smoke, fire, sparking or immediate danger."
+            ],
+            "steps": [],
+            "verification": [
+                "Ask the qualified provider to explain the assessment and any repair completed; do not reopen the equipment."
+            ],
+            "if_problem_persists": (
+                "Keep the item out of use and contact the qualified provider "
+                "again; do not attempt DIY repair."
+            ),
+            "expected_outcome": (
+                "Avoid further use or repair attempts and arrange qualified "
+                "assessment."
+            ),
+            "safety_requirements": [
+                "Do not open, dismantle, charge, puncture, crush or heat a battery.",
+                "Do not open a power supply or touch exposed wiring.",
+                "Keep away from the item if it is hot, smoking, sparking or leaking."
+            ],
+            "stop_conditions": [
+                "Stop using and handling the device if this condition is present.",
+                "For smoke, fire, sparking or immediate danger, move away and contact local emergency services."
+            ],
+            "professional_repair_necessary": (
+                "Use a qualified repair provider. Disclose the selected problem "
+                "and symptoms before handover; do not attempt DIY repair."
+            ),
+        }
+        return {
+            "tutorials": [tutorial],
+            "message": (
+                "No verified DIY repair tutorial is available for this "
+                "condition. Professional-only guidance is shown; no DIY repair "
+                "steps are provided."
+            ),
+        }
+
+    repair_tutorials = load_repair_tutorials()[device_type]
+    matching_problem_tutorials = [
+        tutorial for tutorial in repair_tutorials
+        if tutorial.get("problem_id") == problem_id
+    ]
+    matches = matching_problem_tutorials
+    if _normalize(skill_level or "") == "beginner":
+        matches = [
+            tutorial for tutorial in matches
+            if tutorial.get("safety_classification") == "beginner_friendly"
+        ]
+    if not matches:
+        if matching_problem_tutorials and skill_level:
+            required_levels = sorted({
+                tutorial.get("difficulty", "unspecified")
+                for tutorial in matching_problem_tutorials
+            })
+            return {
+                "tutorials": [],
+                "message": (
+                    "No matching tutorial is available for the selected skill "
+                    f"level. Available guidance requires: {', '.join(required_levels)}."
+                ),
+            }
+        return {
+            "tutorials": [],
+            "message": (
+                f"No verified matching repair tutorial is currently available "
+                f"for {problem_label}. Do not attempt internal repair; seek "
+                "qualified advice if the problem persists or safety is uncertain."
+            ),
+        }
+
+    return {
+        "tutorials": matches,
+        "message": f"Problem-specific repair guidance for: {problem_label}.",
+    }
+
+
+def recommend_tutorials(
+    device_type,
+    skill_level=None,
+    intended_outcome=None,
+    problem=None,
+    symptom_description=None,
+):
     """Return ranked tutorials, preserving each source tutorial unchanged."""
     tutorials = get_tutorials(device_type)
     recommendations = tutorials
+
+    if _normalize(intended_outcome or "") == "repair":
+        repair_result = _repair_recommendation(
+            _normalize(device_type),
+            problem,
+            skill_level,
+            symptom_description,
+        )
+        return {
+            "device_type": _normalize(device_type),
+            **repair_result,
+        }
 
     if intended_outcome:
         recommendations = [
@@ -282,7 +467,32 @@ def recommend_tutorials(device_type, skill_level=None, intended_outcome=None):
             _additional_pathway_tutorials(device_type, intended_outcome)
         )
 
-    if skill_level:
+    if _normalize(intended_outcome or "") == "repurpose" and skill_level:
+        selected_level = _canonical_skill_level(skill_level)
+        if selected_level is None:
+            return {
+                "device_type": _normalize(device_type),
+                "tutorials": [],
+                "message": (
+                    "Unsupported skill level. Choose Beginner, Intermediate "
+                    "or Advanced."
+                ),
+            }
+        recommendations = [
+            tutorial for tutorial in recommendations
+            if _tutorial_skill_level(tutorial) == selected_level
+        ]
+        if not recommendations:
+            return {
+                "device_type": _normalize(device_type),
+                "tutorials": [],
+                "message": (
+                    f"No suitable {_normalize(device_type)} repurpose tutorial "
+                    f"is currently available for the {selected_level.title()} "
+                    "skill level."
+                ),
+            }
+    elif skill_level:
         recommendations = sorted(
             recommendations,
             key=lambda tutorial: _skill_rank(tutorial, skill_level),

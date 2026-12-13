@@ -85,6 +85,8 @@ class TutorialRequest(BaseModel):
     device_type: Literal["mobile", "laptop"]
     skill_level: Optional[str] = None
     intended_outcome: Optional[str] = None
+    problem: Optional[str] = Field(default=None, max_length=80)
+    symptom_description: Optional[str] = Field(default=None, max_length=500)
 
 # FEATURE 4: Data privacy checklist input structure
 class PrivacyChecklistRequest(BaseModel):
@@ -440,15 +442,20 @@ def recommend_device_tutorials(request: TutorialRequest):
         result = recommend_tutorials(
             device_type=request.device_type,
             skill_level=request.skill_level,
-            intended_outcome=request.intended_outcome
+            intended_outcome=request.intended_outcome,
+            problem=request.problem,
+            symptom_description=request.symptom_description
         )
-        return {
+        response = {
             "tutorials": result["tutorials"],
             "message": result.get(
                 "message",
                 "Tutorial recommendations generated successfully."
             )
         }
+        if "problem_options" in result:
+            response["problem_options"] = result["problem_options"]
+        return response
     except ValueError as error:
         raise HTTPException(
             status_code=400,

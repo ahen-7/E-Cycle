@@ -25,6 +25,35 @@ const pathways = [
   }
 ];
 
+const repairProblems = {
+  mobile: [
+    { value: "software_performance", label: "Slow or unresponsive software" },
+    { value: "persistent_software_problem", label: "Software problem persists after basic checks" },
+    { value: "charging_issue", label: "Charging problem" },
+    { value: "cracked_screen", label: "Cracked or damaged screen" },
+    { value: "water_damage", label: "Water or liquid damage" },
+    { value: "camera_speaker_issue", label: "Camera or speaker failure" },
+    { value: "overheating", label: "Overheating" },
+    { value: "battery_swelling", label: "Swollen battery" },
+    { value: "exposed_wiring", label: "Exposed wiring or electrical damage" },
+    { value: "other", label: "Other or uncertain problem" }
+  ],
+  laptop: [
+    { value: "boot_failure", label: "Boot failure" },
+    { value: "software_performance", label: "Slow or unresponsive software" },
+    { value: "software_troubleshooting", label: "Single app or software error" },
+    { value: "display_damage", label: "Display damage" },
+    { value: "keyboard_failure", label: "Keyboard failure" },
+    { value: "fan_overheating", label: "Fan problem or overheating" },
+    { value: "water_damage", label: "Water or liquid damage" },
+    { value: "charging_issue", label: "Charging problem" },
+    { value: "ssd_ram_issue", label: "SSD or RAM problem" },
+    { value: "battery_swelling", label: "Swollen battery" },
+    { value: "exposed_wiring", label: "Exposed wiring or electrical damage" },
+    { value: "other", label: "Other or uncertain problem" }
+  ]
+};
+
 function TutorialList({ items, emptyLabel }) {
   if (!Array.isArray(items) || items.length === 0) {
     return <p className="tutorial-not-specified">{emptyLabel}</p>;
@@ -71,6 +100,8 @@ export default function TutorialExplorer() {
   const [deviceType, setDeviceType] = useState("mobile");
   const [skillLevel, setSkillLevel] = useState("beginner");
   const [intendedOutcome, setIntendedOutcome] = useState("");
+  const [repairProblem, setRepairProblem] = useState("");
+  const [symptomDescription, setSymptomDescription] = useState("");
   const [tutorials, setTutorials] = useState([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -81,6 +112,10 @@ export default function TutorialExplorer() {
   async function findTutorials(event) {
     event.preventDefault();
     if (!intendedOutcome) return;
+    if (intendedOutcome === "repair" && !repairProblem) {
+      setError("Select the problem that best describes the device.");
+      return;
+    }
     setLoading(true);
     setError("");
     setMessage("");
@@ -91,6 +126,12 @@ export default function TutorialExplorer() {
       device_type: deviceType,
       intended_outcome: intendedOutcome
     };
+    if (intendedOutcome === "repair") {
+      requestBody.problem = repairProblem;
+      if (symptomDescription.trim()) {
+        requestBody.symptom_description = symptomDescription.trim();
+      }
+    }
     if (intendedOutcome !== "recycling") {
       requestBody.skill_level = skillLevel;
     }
@@ -160,6 +201,8 @@ export default function TutorialExplorer() {
             onChange={(event) => {
               setDeviceType(event.target.value);
               setIntendedOutcome("");
+              setRepairProblem("");
+              setSymptomDescription("");
               setTutorials([]);
               setMessage("");
               setError("");
@@ -187,6 +230,8 @@ export default function TutorialExplorer() {
               aria-pressed={intendedOutcome === pathway.value}
               onClick={() => {
                 setIntendedOutcome(pathway.value);
+                setRepairProblem("");
+                setSymptomDescription("");
                 setTutorials([]);
                 setMessage("");
                 setError("");
@@ -203,6 +248,42 @@ export default function TutorialExplorer() {
 
       {intendedOutcome && (
         <form className="tutorial-filter-panel tutorial-refine-panel" onSubmit={findTutorials}>
+          {intendedOutcome === "repair" && (
+            <>
+              <label>
+                Device problem
+                <select
+                  required
+                  value={repairProblem}
+                  onChange={(event) => {
+                    setRepairProblem(event.target.value);
+                    setTutorials([]);
+                    setMessage("");
+                    setError("");
+                    setHasSearched(false);
+                    setExpandedTutorial(null);
+                  }}
+                >
+                  <option value="">Choose a problem</option>
+                  {repairProblems[deviceType].map((problem) => (
+                    <option key={problem.value} value={problem.value}>
+                      {problem.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="tutorial-symptom-label">
+                Additional symptom (optional)
+                <textarea
+                  value={symptomDescription}
+                  maxLength={500}
+                  rows={3}
+                  onChange={(event) => setSymptomDescription(event.target.value)}
+                  placeholder="Describe what you noticed. Do not include passwords or private data."
+                />
+              </label>
+            </>
+          )}
           {intendedOutcome !== "recycling" && (
             <label>
               Skill level
@@ -216,8 +297,15 @@ export default function TutorialExplorer() {
               </select>
             </label>
           )}
-          <button className="primary-button tutorial-submit" disabled={loading}>
-            {loading ? "Finding guidance..." : "Show recommendations"}
+          <button
+            className="primary-button tutorial-submit"
+            disabled={loading || (intendedOutcome === "repair" && !repairProblem)}
+          >
+            {loading
+              ? "Finding guidance..."
+              : intendedOutcome === "repair"
+                ? "Find repair guidance"
+                : "Show recommendations"}
           </button>
         </form>
       )}
@@ -234,7 +322,7 @@ export default function TutorialExplorer() {
         </p>
       )}
 
-      {!loading && !error && message && (
+      {!loading && !error && message && (tutorials.length > 0 || !hasSearched) && (
         <p className="tutorial-state tutorial-message" aria-live="polite">
           {message}
         </p>
@@ -243,9 +331,20 @@ export default function TutorialExplorer() {
       {!loading && !error && hasSearched && tutorials.length === 0 && (
         <div className="tutorial-empty">
           <span aria-hidden="true">◎</span>
-          <h2>No tutorials found</h2>
+          <h2>
+            {intendedOutcome === "repair"
+              ? message.includes("selected skill level")
+                ? "No repair tutorial for this skill level"
+                : "No verified matching repair tutorial"
+              : message.includes("skill level")
+                ? "No suitable tutorial for this skill level"
+              : "No tutorials found"}
+          </h2>
           <p>
-            Try another device or pathway to see the available guidance.
+            {message ||
+              (intendedOutcome === "repair"
+                ? "No verified matching repair tutorial is currently available for this problem."
+                : "Try another device or pathway to see the available guidance.")}
           </p>
         </div>
       )}
@@ -290,14 +389,46 @@ export default function TutorialExplorer() {
                   </span>
                 </div>
 
-                {tutorial.description && (
+                {tutorial.description && !tutorial.safety_classification && (
                   <p className="tutorial-description">{tutorial.description}</p>
                 )}
 
                 {tutorial.issue && (
                   <div className="tutorial-card-section">
-                    <h3>Issue covered</h3>
+                    <h3>{tutorial.problem_id ? "Problem addressed" : "Issue covered"}</h3>
                     <p className="tutorial-description">{tutorial.issue}</p>
+                  </div>
+                )}
+
+                {tutorial.what_you_will_learn && (
+                  <div className="tutorial-card-section">
+                    <h3>What you will learn</h3>
+                    <p className="tutorial-description">{tutorial.what_you_will_learn}</p>
+                  </div>
+                )}
+
+                {tutorial.safety_classification && (
+                  <div
+                    className={`tutorial-repair-classification is-${tutorial.safety_classification}`}
+                    role="note"
+                  >
+                    <strong>
+                      {tutorial.safety_classification === "professional_only"
+                        ? "Professional-only"
+                        : tutorial.safety_classification === "intermediate"
+                          ? "Intermediate"
+                          : "Beginner-friendly"}
+                    </strong>
+                  </div>
+                )}
+
+                {Array.isArray(tutorial.required_skills) && (
+                  <div className="tutorial-card-section">
+                    <h3>Required skills</h3>
+                    <TutorialList
+                      items={tutorial.required_skills}
+                      emptyLabel="No specific skills required."
+                    />
                   </div>
                 )}
 
@@ -325,10 +456,14 @@ export default function TutorialExplorer() {
                 </div>
 
                 {Array.isArray(tutorial.materials) &&
-                  tutorial.materials.length > 0 && (
+                  (tutorial.materials.length > 0 ||
+                    tutorial.safety_classification) && (
                     <div className="tutorial-card-section">
                       <h3>Materials</h3>
-                      <TutorialList items={tutorial.materials} />
+                      <TutorialList
+                        items={tutorial.materials}
+                        emptyLabel="No materials specified."
+                      />
                     </div>
                   )}
 
@@ -338,6 +473,15 @@ export default function TutorialExplorer() {
                 </div>
 
                 <div className="tutorial-safety">
+                  {Array.isArray(tutorial.preparation_safety_checks) && (
+                    <>
+                      <h3>Preparation and safety checks</h3>
+                      <TutorialList
+                        items={tutorial.preparation_safety_checks}
+                        emptyLabel="No preparation checks specified."
+                      />
+                    </>
+                  )}
                   <h3>Safety requirements</h3>
                   <TutorialList
                     items={safetyRequirements}
@@ -353,18 +497,48 @@ export default function TutorialExplorer() {
                   />
                 </div>
 
-                <button
-                  type="button"
-                  className="tutorial-view-button"
-                  aria-expanded={expanded}
-                  aria-controls={detailsId}
-                  onClick={() => toggleTutorial(tutorialKey)}
-                >
-                  {expanded ? "Hide Tutorial" : "View Tutorial"}
-                  <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                </button>
+                {Array.isArray(tutorial.verification) && (
+                  <div className="tutorial-card-section">
+                    <h3>How to verify the result</h3>
+                    <TutorialList
+                      items={tutorial.verification}
+                      emptyLabel="No user verification steps are provided."
+                    />
+                  </div>
+                )}
 
-                {expanded && (
+                {tutorial.if_problem_persists && (
+                  <div className="tutorial-professional-note" role="note">
+                    <h3>If the problem persists</h3>
+                    <p>{tutorial.if_problem_persists}</p>
+                  </div>
+                )}
+
+                {tutorial.professional_repair_necessary && (
+                  <div className="tutorial-professional-note" role="note">
+                    <h3>When professional repair is necessary</h3>
+                    <p>{tutorial.professional_repair_necessary}</p>
+                  </div>
+                )}
+
+                {tutorial.safety_classification === "professional_only" ? (
+                  <p className="tutorial-professional-note">
+                    No DIY repair steps are provided for this condition.
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    className="tutorial-view-button"
+                    aria-expanded={expanded}
+                    aria-controls={detailsId}
+                    onClick={() => toggleTutorial(tutorialKey)}
+                  >
+                    {expanded ? "Hide Tutorial" : "View Tutorial"}
+                    <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                )}
+
+                {expanded && tutorial.safety_classification !== "professional_only" && (
                   <div className="tutorial-detail" id={detailsId}>
                     <h3>Step-by-step instructions</h3>
                     <TutorialSteps steps={tutorial.steps} />

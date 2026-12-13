@@ -58,7 +58,25 @@
   font-size: 13px;
 }
 
+.tutorial-symptom-label textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  background: #f9fbf9;
+  color: #25372c;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
 .tutorial-filter-panel select:focus {
+  outline: 2px solid #55936b;
+  outline-offset: 1px;
+}
+
+.tutorial-symptom-label textarea:focus {
   outline: 2px solid #55936b;
   outline-offset: 1px;
 }
@@ -251,6 +269,38 @@
   color: #68776c;
   font-size: 13px;
   line-height: 1.65;
+}
+
+.tutorial-repair-classification,
+.tutorial-professional-note {
+  margin-top: 13px;
+  padding: 13px;
+  border: 1px solid #dce8df;
+  border-left: 4px solid #6c985e;
+  border-radius: 9px;
+  background: #f4f8f4;
+  color: #405047;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tutorial-repair-classification p,
+.tutorial-professional-note p {
+  margin: 5px 0 0;
+}
+
+.tutorial-repair-classification.is-intermediate {
+  border-color: #e7d6a9;
+  border-left-color: #c28a2b;
+  background: #fff9ec;
+}
+
+.tutorial-repair-classification.is-professional_only,
+.tutorial-professional-note {
+  border-color: #efd6d1;
+  border-left-color: #b9362f;
+  background: #fff5f2;
+  color: #8d302a;
 }
 
 .tutorial-card-section {
