@@ -233,6 +233,19 @@ def _tutorial_text(tutorial):
     return _normalize(" ".join(str(value) for value in searchable_fields))
 
 
+def _tutorial_matches_device(tutorial, device_type):
+    declared_types = []
+    for key in ("device_type", "device_types", "compatible_device_types"):
+        value = tutorial.get(key)
+        if isinstance(value, str):
+            declared_types.append(value)
+        elif isinstance(value, list):
+            declared_types.extend(value)
+    return not declared_types or any(
+        _normalize(value) == device_type for value in declared_types
+    )
+
+
 def _matches_outcome(tutorial, intended_outcome):
     requested = _normalize(intended_outcome)
     requested = {
@@ -442,18 +455,22 @@ def recommend_tutorials(
     symptom_description=None,
 ):
     """Return ranked tutorials, preserving each source tutorial unchanged."""
-    tutorials = get_tutorials(device_type)
+    device = _normalize(device_type)
+    tutorials = [
+        tutorial for tutorial in get_tutorials(device)
+        if _tutorial_matches_device(tutorial, device)
+    ]
     recommendations = tutorials
 
     if _normalize(intended_outcome or "") == "repair":
         repair_result = _repair_recommendation(
-            _normalize(device_type),
+            device,
             problem,
             skill_level,
             symptom_description,
         )
         return {
-            "device_type": _normalize(device_type),
+            "device_type": device,
             **repair_result,
         }
 
@@ -487,7 +504,7 @@ def recommend_tutorials(
                 "device_type": _normalize(device_type),
                 "tutorials": [],
                 "message": (
-                    f"No suitable {_normalize(device_type)} repurpose tutorial "
+                    f"No suitable {device} repurpose tutorial "
                     f"is currently available for the {selected_level.title()} "
                     "skill level."
                 ),
@@ -500,7 +517,7 @@ def recommend_tutorials(
         )
 
     result = {
-        "device_type": _normalize(device_type),
+        "device_type": device,
         "tutorials": recommendations,
     }
     if not recommendations:
@@ -510,7 +527,7 @@ def recommend_tutorials(
             else ""
         )
         result["message"] = (
-            f"No {_normalize(device_type)} tutorials matched{outcome_text}. "
+            f"No {device} tutorials matched{outcome_text}. "
             "Try another outcome or device type."
         )
     return result

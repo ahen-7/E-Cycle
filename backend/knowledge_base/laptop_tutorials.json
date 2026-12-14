@@ -79,5 +79,162 @@
     ],
     "outcome": "Potentially reusable RAM for a compatible laptop, subject to testing.",
     "stop_conditions": ["Swollen battery", "Corrosion", "Burning smell", "Physical damage"]
+  },
+  {
+    "id": "LAP_REPURPOSE_OFFLINE_STUDY_01",
+    "device_type": "laptop",
+    "device_types": ["laptop"],
+    "title": "Set up a laptop as an offline study workstation",
+    "category": "repurpose",
+    "pathway_type": "repurpose",
+    "skill_level": "beginner",
+    "difficulty": "Beginner",
+    "compatibility": "Requires a working laptop, a supported operating system and enough available storage for the selected materials. Use the existing operating system and built-in file tools; no hardware upgrade is required.",
+    "required_skills": [
+      "Use the laptop's normal controls and file manager.",
+      "Download or transfer files from sources you trust."
+    ],
+    "estimated_time": "30-60 minutes",
+    "tools": [
+      "Working laptop",
+      "Internet connection for obtaining materials, if needed",
+      "USB storage only if it is already compatible and available"
+    ],
+    "materials": [
+      "Learning documents or media you own or are permitted to use"
+    ],
+    "preparation_safety_checks": [
+      "Use only a cool, dry laptop without visible battery swelling, damage, unusual heat or electrical problems.",
+      "Back up important personal files before changing settings or moving data.",
+      "Keep the laptop's normal security updates and screen lock enabled."
+    ],
+    "safety": [
+      "Do not open the laptop, remove its battery or open its power adapter.",
+      "Keep vents clear and use the laptop on a stable surface.",
+      "Use files and applications from sources you trust and are permitted to use."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Check the laptop's condition and storage",
+        "instructions": "Confirm that the laptop starts normally, remains cool and has no visible damage or battery swelling. Use the operating system's normal storage view to check that enough space is available for your selected materials.",
+        "completion_criteria": "The laptop works normally and has adequate free storage without requiring internal inspection."
+      },
+      {
+        "step_number": 2,
+        "title": "Choose suitable study materials",
+        "instructions": "Select documents, lessons or media that you own or are allowed to use. Check that the files can be opened by applications already installed on the laptop, and note the source if you may need to update them later.",
+        "completion_criteria": "The selected materials are permitted for your use and open with available software."
+      },
+      {
+        "step_number": 3,
+        "title": "Organize a study folder",
+        "instructions": "Use the built-in file manager to create a clearly named study folder and a few topic subfolders. Copy or save the selected materials there; avoid running unknown installers or changing system security settings.",
+        "completion_criteria": "The files are organized in folders that are easy to find."
+      },
+      {
+        "step_number": 4,
+        "title": "Set up comfortable access",
+        "instructions": "Open the files using the laptop's existing reader or media applications. Use ordinary accessibility or display settings if needed, while leaving security protections and operating-system updates enabled.",
+        "completion_criteria": "The selected materials can be read or played using normal laptop controls."
+      },
+      {
+        "step_number": 5,
+        "title": "Verify offline access",
+        "instructions": "Save your work, temporarily turn off the laptop's network connection using its normal controls, and open a sample from each study folder. Restore connectivity afterward if needed.",
+        "completion_criteria": "The chosen materials open without a network connection, or any files that still need internet access are identified."
+      }
+    ],
+    "outcome": "A working laptop organized as an offline study workstation using its existing operating system and local files.",
+    "verification": [
+      "Open representative files while offline.",
+      "Confirm that the laptop still has adequate free storage and security updates remain enabled."
+    ],
+    "stop_conditions": [
+      "Stop using or charging the laptop if its battery appears swollen, it becomes unusually hot, smells burnt, is wet or has exposed damage.",
+      "Stop if the project requires opening the laptop, changing unsupported system settings or installing software from an untrusted source.",
+      "Seek qualified help for hardware or battery problems."
+    ],
+    "professional_help": "A qualified technician should assess any battery, charging or internal hardware fault. Do not dismantle the laptop or power adapter for this project."
+  },
+  {
+    "id": "LAP_REPURPOSE_VIRTUAL_STUDY_LAB_01",
+    "device_type": "laptop",
+    "device_types": ["laptop"],
+    "title": "Create an isolated virtual learning lab on a laptop",
+    "category": "repurpose",
+    "pathway_type": "repurpose",
+    "skill_level": "advanced",
+    "difficulty": "Advanced",
+    "compatibility": "Requires a working laptop whose operating system and hardware officially support virtualization, sufficient memory and storage for a virtual machine, and a compatible virtualization application. Check the laptop maker and software publisher's documentation; do not change firmware or security settings to force compatibility.",
+    "required_skills": [
+      "Understand virtual machines, resource allocation and operating-system installation media.",
+      "Use the virtualization application's network and snapshot controls.",
+      "Back up personal data and distinguish virtual-machine files from host files."
+    ],
+    "estimated_time": "1-3 hours",
+    "tools": [
+      "Compatible laptop and its usual power adapter",
+      "Virtualization application from its official publisher, if not already installed",
+      "Operating-system installation image from its official publisher"
+    ],
+    "materials": [
+      "Adequate free memory and storage as specified by the selected software",
+      "A separate backup of important host files"
+    ],
+    "preparation_safety_checks": [
+      "Confirm the laptop is cool, dry and free of battery swelling or electrical damage.",
+      "Back up important files and check available memory and storage before creating a virtual machine.",
+      "Use only virtualization software and operating-system images from their official publishers."
+    ],
+    "safety": [
+      "Do not open the laptop or power adapter and do not change firmware security settings for this project.",
+      "Keep the virtual machine disconnected from external networks during initial learning and testing.",
+      "Do not place personal files or sensitive accounts inside the learning virtual machine."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Confirm the laptop supports the project",
+        "instructions": "Check the laptop maker's and operating-system publisher's documentation for supported virtualization. Review free storage and memory using normal system tools and compare them with the requirements published by the virtualization application and guest operating system.",
+        "completion_criteria": "The laptop meets documented requirements without changing firmware, opening the case or disabling security protections."
+      },
+      {
+        "step_number": 2,
+        "title": "Prepare trusted installation files",
+        "instructions": "Obtain the virtualization application and operating-system installation image only from their official publishers. Check the publisher's documented requirements and license terms, and keep a separate backup of important host files.",
+        "completion_criteria": "The software sources and terms are understood and important host files are backed up."
+      },
+      {
+        "step_number": 3,
+        "title": "Create a contained virtual machine",
+        "instructions": "Follow the application's documented new-virtual-machine workflow. Allocate only the memory and storage recommended for the laptop and the selected operating system. Choose a disconnected or isolated network mode for initial setup and do not share host folders.",
+        "completion_criteria": "A virtual machine is created with conservative resource settings and no external network or host-folder sharing."
+      },
+      {
+        "step_number": 4,
+        "title": "Install and start the learning environment",
+        "instructions": "Use the application's standard controls to attach the official installation image and follow the operating-system publisher's setup instructions inside the virtual machine. Do not enter personal account credentials or copy sensitive host files into it.",
+        "completion_criteria": "The guest operating system starts inside the virtual machine without changing the host operating system."
+      },
+      {
+        "step_number": 5,
+        "title": "Test isolation and clean up",
+        "instructions": "Confirm the virtual machine remains disconnected from external networks and cannot access host folders. If you no longer need it, use the virtualization application's documented removal option and verify that the host operating system still works normally.",
+        "completion_criteria": "The learning environment is isolated as intended, or it is removed using the application's normal controls."
+      }
+    ],
+    "outcome": "A contained virtual environment for learning operating-system concepts, subject to the laptop and software publisher's compatibility requirements.",
+    "verification": [
+      "Confirm the guest starts and can be shut down using the virtualization application's normal controls.",
+      "Confirm external networking and host-folder sharing remain disabled for the learning environment.",
+      "Check that the host retains adequate free storage and continues to operate normally."
+    ],
+    "stop_conditions": [
+      "Stop if compatibility would require changing firmware security settings, opening the laptop or bypassing software protections.",
+      "Stop if the laptop becomes unusually hot, the battery appears swollen or the host becomes unstable.",
+      "Seek qualified technical help if the operating system or virtualization application reports a hardware or security fault."
+    ],
+    "professional_help": "Ask a qualified technician or the laptop maker for help with hardware compatibility or system faults. This guide does not provide internal repair steps."
   }
 ]

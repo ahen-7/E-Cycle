@@ -254,7 +254,7 @@ export default function ComponentExplorer({
 
               {suggestedComponents.includes(selectedComponent.id) && (
                 <p className="ai-suggestion">
-                  AI-suggested component — inspection is still required.
+                  Suggested component - inspection is still required.
                 </p>
               )}
 

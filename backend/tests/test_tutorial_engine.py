@@ -1,10 +1,26 @@
 import unittest
+from unittest import mock
 
 from recovery_engine.knowledge_loader import load_knowledge_base
+from recovery_engine.response_generator import find_fault_explanation
 from recovery_engine.tutorial_engine import get_tutorials, recommend_tutorials
 
 
 class TutorialEngineTests(unittest.TestCase):
+    def test_unmapped_startup_fault_has_plain_language_explanation(self):
+        explanation = find_fault_explanation(
+            "laptop",
+            "Boot",
+            {"fault_explanations": {"explanations": []}},
+        )
+
+        self.assertEqual(explanation["title"], "Possible device startup problem")
+        self.assertIn("starting", explanation["overview"])
+        self.assertFalse(explanation["possible_causes"])
+        self.assertTrue(explanation["indicators"])
+        self.assertNotIn("training data", explanation["overview"].casefold())
+        self.assertNotIn("model identified", explanation["overview"].casefold())
+
     def test_mobile_tutorials_are_loaded_and_preserved(self):
         original = load_knowledge_base()["mobile_tutorials"]["tutorials"]
 
@@ -12,7 +28,11 @@ class TutorialEngineTests(unittest.TestCase):
         result = recommend_tutorials(
             "mobile", skill_level="beginner", intended_outcome="repurpose"
         )
-        self.assertEqual(result["tutorials"], original)
+        beginner_tutorials = [
+            tutorial for tutorial in original
+            if tutorial.get("difficulty", "").casefold() == "beginner"
+        ]
+        self.assertEqual(result["tutorials"], beginner_tutorials)
         self.assertEqual(result["tutorials"][0]["steps"], original[0]["steps"])
         self.assertEqual(
             result["tutorials"][0]["safety_requirements"],
@@ -21,6 +41,16 @@ class TutorialEngineTests(unittest.TestCase):
         self.assertEqual(
             result["tutorials"][0]["stop_conditions"],
             original[0]["stop_conditions"],
+        )
+
+        laptop_intermediate = recommend_tutorials(
+            "laptop",
+            skill_level="intermediate",
+            intended_outcome="repurpose",
+        )
+        self.assertEqual(
+            [item["id"] for item in laptop_intermediate["tutorials"]],
+            ["LAP_REPURPOSE_SERVER_01"],
         )
 
     def test_laptop_beginner_component_reuse_ranks_first(self):
@@ -70,33 +100,128 @@ class TutorialEngineTests(unittest.TestCase):
             {"MOB_REPURPOSE_CAMERA_01", "MOB_REPURPOSE_MUSIC_01"},
         )
 
-        for skill_level in ("intermediate", "advanced"):
+    def test_repurpose_coverage_exists_for_all_device_and_skill_combinations(self):
+        expected = {
+            ("mobile", "beginner"): {
+                "MOB_REPURPOSE_CAMERA_01",
+                "MOB_REPURPOSE_MUSIC_01",
+            },
+            ("mobile", "intermediate"): {
+                "MOB_REPURPOSE_OFFLINE_LEARNING_01",
+            },
+            ("mobile", "advanced"): {
+                "MOB_REPURPOSE_OFFLINE_REFERENCE_01",
+            },
+            ("laptop", "beginner"): {
+                "LAP_REPURPOSE_OFFLINE_STUDY_01",
+            },
+            ("laptop", "intermediate"): {
+                "LAP_REPURPOSE_SERVER_01",
+            },
+            ("laptop", "advanced"): {
+                "LAP_REPURPOSE_VIRTUAL_STUDY_LAB_01",
+            },
+        }
+
+        for (device_type, skill_level), expected_ids in expected.items():
+            with self.subTest(device_type=device_type, skill_level=skill_level):
+                result = recommend_tutorials(
+                    device_type,
+                    skill_level=skill_level,
+                    intended_outcome="repurpose",
+                )
+                tutorials = result["tutorials"]
+                actual_ids = {
+                    item.get("id", item.get("tutorial_id"))
+                    for item in tutorials
+                }
+
+                self.assertEqual(actual_ids, expected_ids)
+                self.assertTrue(tutorials)
+                self.assertTrue(all(
+                    item.get("device_type") == device_type
+                    and item.get("skill_level", item.get("difficulty", "")).casefold()
+                    == skill_level
+                    for item in tutorials
+                ))
+
+    def test_new_repurpose_tutorials_have_safe_structured_instructions(self):
+        tutorial_ids = {
+            "MOB_REPURPOSE_OFFLINE_LEARNING_01",
+            "MOB_REPURPOSE_OFFLINE_REFERENCE_01",
+            "LAP_REPURPOSE_OFFLINE_STUDY_01",
+            "LAP_REPURPOSE_VIRTUAL_STUDY_LAB_01",
+        }
+        tutorials = [
+            tutorial
+            for device_type in ("mobile", "laptop")
+            for tutorial in get_tutorials(device_type)
+            if tutorial.get("id", tutorial.get("tutorial_id")) in tutorial_ids
+        ]
+
+        self.assertEqual(len(tutorials), len(tutorial_ids))
+        for tutorial in tutorials:
+            with self.subTest(tutorial_id=tutorial.get("id", tutorial.get("tutorial_id"))):
+                self.assertTrue(tutorial["compatibility"])
+                self.assertTrue(tutorial["required_skills"])
+                self.assertTrue(tutorial["tools"])
+                self.assertTrue(tutorial["materials"])
+                self.assertTrue(tutorial.get("safety_requirements") or tutorial.get("safety"))
+                self.assertTrue(tutorial["preparation_safety_checks"])
+                self.assertEqual(
+                    [step["step_number"] for step in tutorial["steps"]],
+                    list(range(1, len(tutorial["steps"]) + 1)),
+                )
+                self.assertTrue(all(
+                    step["title"]
+                    and step["instructions"]
+                    and step["completion_criteria"]
+                    for step in tutorial["steps"]
+                ))
+                safety_text = " ".join(
+                    tutorial.get("safety_requirements", tutorial.get("safety", []))
+                ).casefold()
+                self.assertTrue(
+                    "do not open" in safety_text
+                    or "do not change firmware" in safety_text
+                )
+                self.assertTrue(tutorial["stop_conditions"])
+
+    def test_declared_incompatible_tutorial_is_not_recommended(self):
+        knowledge = {
+            "mobile_tutorials": {
+                "tutorials": [
+                    {
+                        "tutorial_id": "MOB_TEST_WRONG_DEVICE",
+                        "device_type": "laptop",
+                        "pathway_type": "repurpose",
+                        "difficulty": "Beginner",
+                        "title": "Incompatible laptop project",
+                    },
+                    {
+                        "tutorial_id": "MOB_TEST_COMPATIBLE",
+                        "device_type": "mobile",
+                        "pathway_type": "repurpose",
+                        "difficulty": "Beginner",
+                        "title": "Compatible mobile project",
+                    },
+                ]
+            }
+        }
+        with mock.patch(
+            "recovery_engine.tutorial_engine.load_knowledge_base",
+            return_value=knowledge,
+        ):
             result = recommend_tutorials(
                 "mobile",
-                skill_level=skill_level,
+                skill_level="beginner",
                 intended_outcome="repurpose",
             )
-            self.assertEqual(result["tutorials"], [])
-            self.assertIn(skill_level.title(), result["message"])
 
-        laptop_intermediate = recommend_tutorials(
-            "laptop",
-            skill_level="intermediate",
-            intended_outcome="repurpose",
-        )
         self.assertEqual(
-            [item["id"] for item in laptop_intermediate["tutorials"]],
-            ["LAP_REPURPOSE_SERVER_01"],
+            [item["tutorial_id"] for item in result["tutorials"]],
+            ["MOB_TEST_COMPATIBLE"],
         )
-
-        for skill_level in ("beginner", "advanced"):
-            result = recommend_tutorials(
-                "laptop",
-                skill_level=skill_level,
-                intended_outcome="repurpose",
-            )
-            self.assertEqual(result["tutorials"], [])
-            self.assertIn(skill_level.title(), result["message"])
 
     def test_unsupported_repurpose_skill_level_returns_clear_message(self):
         result = recommend_tutorials(

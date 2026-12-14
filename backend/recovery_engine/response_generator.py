@@ -16,13 +16,36 @@ def find_fault_explanation(device_type, fault_category, knowledge):
         ):
             return item
 
+    if fault_category.casefold() == "boot":
+        return {
+            "category": fault_category,
+            "title": "Possible device startup problem",
+            "overview": (
+                "The device may be having difficulty starting or reaching "
+                "its normal screen. The available information does not "
+                "identify the cause."
+            ),
+            "possible_causes": [],
+            "indicators": [
+                "The device takes longer than usual to start or reach its normal screen."
+            ],
+            "inspection_guidance": [
+                "Note whether the device reaches its normal screen and which actions are delayed.",
+                "Arrange qualified inspection if it will not start or shows a safety warning."
+            ],
+            "limitations": (
+                "A startup problem does not identify which part or setting is "
+                "responsible. Further checks may be needed."
+            )
+        }
+
     return {
         "category": fault_category,
-        "title": f"{fault_category} related problem",
+        "title": "Possible issue to investigate",
         "overview": (
-            "The model identified this as the most relevant "
-            "fault category from the available training data. "
-            "More information is needed to explain the specific cause."
+            "The available guidance does not explain this possible issue "
+            "in detail. More information and appropriate inspection may be "
+            "needed before identifying a cause."
         ),
         "possible_causes": [],
         "indicators": [],
@@ -31,8 +54,8 @@ def find_fault_explanation(device_type, fault_category, knowledge):
             "Arrange appropriate inspection before deciding on recovery."
         ],
         "limitations": (
-            "No matching detailed explanation was found in the "
-            "current knowledge base. This prediction is preliminary."
+            "The cause has not been confirmed. A qualified inspection may "
+            "be needed if the problem continues or safety is uncertain."
         )
     }
 
@@ -224,8 +247,8 @@ def generate_detailed_response(
         next_steps.append({
             "title": "Understand the assessment",
             "description": (
-                "Review the predicted fault, supporting "
-                "examples and alternative possibilities."
+                "Review the possible issue and the symptoms you observed. "
+                "Use this assessment as a starting point for further checks."
             )
         })
 

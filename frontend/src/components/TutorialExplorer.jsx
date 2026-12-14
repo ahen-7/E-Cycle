@@ -514,6 +514,13 @@ export default function TutorialExplorer() {
                   </div>
                 )}
 
+                {tutorial.professional_help && (
+                  <div className="tutorial-professional-note" role="note">
+                    <h3>When to get professional help</h3>
+                    <p>{tutorial.professional_help}</p>
+                  </div>
+                )}
+
                 {tutorial.professional_repair_necessary && (
                   <div className="tutorial-professional-note" role="note">
                     <h3>When professional repair is necessary</h3>

@@ -51,7 +51,7 @@
         "Review system configuration and startup applications.",
         "Identify whether the device supports compatible memory or storage upgrades."
       ],
-      "limitations": "A configuration-related prediction does not prove that a physical component is defective."
+      "limitations": "A possible configuration issue does not prove that a physical component is defective."
     },
     {
       "category": "Power/battery",
@@ -78,7 +78,7 @@
         "Arrange professional inspection if internal power circuitry may be involved.",
         "Check for swelling, deformation or unusual heat before any further handling."
       ],
-      "limitations": "Power-related symptoms can have several causes. A model prediction cannot establish battery health or confirm that the battery is defective. Any swelling, smoke, burning smell or dangerous heat must be handled according to the safety engine."
+      "limitations": "Power-related symptoms can have several causes. The reported symptoms cannot establish battery health or confirm that the battery is defective. Any swelling, smoke, burning smell or dangerous heat requires professional handling."
     },
     {
       "category": "Screen",
@@ -130,7 +130,7 @@
         "Check display output using an external monitor if appropriate.",
         "Arrange professional inspection of internal display connections."
       ],
-      "limitations": "A display-related prediction does not prove that the panel itself is faulty. Graphics and connection problems may produce similar symptoms."
+      "limitations": "Display symptoms do not prove that the panel itself is faulty. Problems with graphics or internal connections may produce similar symptoms."
     },
     {
       "category": "USB/charging port",
@@ -234,7 +234,7 @@
         "Identify the drive interface and compatibility before considering reuse.",
         "Arrange professional inspection if hardware failure is suspected."
       ],
-      "limitations": "A storage-related prediction does not confirm physical drive failure. Protect personal data before any storage reuse, replacement or disposal."
+      "limitations": "Storage-related symptoms do not confirm physical drive failure. Protect personal data before any storage reuse, replacement or disposal."
     },
     {
       "category": "Camera",

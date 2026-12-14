@@ -128,6 +128,164 @@
         "Stop if the battery is swollen, damaged or overheating.",
         "Stop if charging causes unusual heat or electrical symptoms."
       ]
+    },
+    {
+      "tutorial_id": "MOB_REPURPOSE_OFFLINE_LEARNING_01",
+      "title": "Create an offline learning and reading phone",
+      "device_type": "mobile",
+      "pathway_type": "repurpose",
+      "description": "Use a working phone as a portable library for learning materials and reading when an internet connection is unavailable.",
+      "difficulty": "Intermediate",
+      "skill_level": "intermediate",
+      "compatible_device_types": ["mobile"],
+      "compatibility": "Requires a working phone with enough internal storage, a compatible file-transfer method and a reader application available for its operating system. This project does not require opening the phone or adding internal storage.",
+      "required_skills": [
+        "Transfer and organize files using the phone's normal controls or a computer's standard file tools.",
+        "Check available storage and use a compatible reader application."
+      ],
+      "estimated_time": "30-60 minutes",
+      "tools": [
+        "Phone and its usual data cable, if file transfer is supported",
+        "Computer, if needed to organize and transfer files",
+        "Reader application from the phone's official app store, if needed"
+      ],
+      "materials": [
+        "Learning or reading files you own or are permitted to download",
+        "A working phone with adequate available storage"
+      ],
+      "preparation_safety_checks": [
+        "Use only a phone that is cool, dry and has no visible swelling, damage, unusual smell or charging problem.",
+        "Back up important personal information before changing accounts or removing files.",
+        "Use files from sources you trust and are permitted to use; do not install applications from unknown websites."
+      ],
+      "safety_requirements": [
+        "Do not open the phone or attempt to remove or replace its battery.",
+        "Do not leave a phone charging unattended or near flammable materials.",
+        "Keep personal documents private and use the phone's normal screen-lock settings."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Confirm the phone and storage are suitable",
+          "instructions": "With the phone cool and dry, use its normal settings to check the available internal storage. Confirm that its screen and ordinary controls work. Do not open the phone or rely on removable storage unless the phone is designed to support it.",
+          "completion_criteria": "The phone works normally and has enough available storage for the selected files."
+        },
+        {
+          "step_number": 2,
+          "title": "Choose learning materials",
+          "instructions": "Select books, reference documents or lessons that you own or are allowed to download. Check their file types and sizes, and keep a note of the source and any usage terms.",
+          "completion_criteria": "The selected files are permitted for your use and fit within the available storage."
+        },
+        {
+          "step_number": 3,
+          "title": "Transfer files using supported tools",
+          "instructions": "Use the phone's normal download controls or a supported cable-and-computer file transfer. Save the materials in a clearly named folder in the phone's internal storage. Do not install unofficial transfer tools.",
+          "completion_criteria": "The files appear in the intended folder and open without an error."
+        },
+        {
+          "step_number": 4,
+          "title": "Set up reading or learning access",
+          "instructions": "Open the files with a compatible reader already on the phone or available through its official app store. Add bookmarks or use the reader's normal organization tools if useful. Keep the existing screen lock enabled if the files are private.",
+          "completion_criteria": "The selected materials can be opened and navigated using normal phone controls."
+        },
+        {
+          "step_number": 5,
+          "title": "Verify offline use",
+          "instructions": "When it is safe to do so, temporarily enable airplane mode and open several of the saved materials. Restore the phone's usual connectivity settings after the test if needed.",
+          "completion_criteria": "The chosen materials open while the phone is offline, or you have identified which files still require a connection."
+        }
+      ],
+      "expected_outcome": "A working phone set up as a portable offline reading and learning library. The project does not verify the phone's battery health or guarantee that every file format is supported.",
+      "verification": [
+        "Open several saved files while offline.",
+        "Check that the phone still has enough free storage for ordinary operation."
+      ],
+      "stop_conditions": [
+        "Stop using or charging the phone if it becomes unusually hot, swells, smells burnt, is wet or shows electrical damage.",
+        "Stop if file transfer would require opening the phone, changing unsupported system settings or installing software from an untrusted source.",
+        "Ask a qualified technician for help if the phone has a hardware fault."
+      ],
+      "professional_help": "A qualified technician should assess any battery, charging or internal hardware problem. Do not attempt internal repair as part of this project."
+    },
+    {
+      "tutorial_id": "MOB_REPURPOSE_OFFLINE_REFERENCE_01",
+      "title": "Build an organized offline reference library on a phone",
+      "device_type": "mobile",
+      "pathway_type": "repurpose",
+      "description": "Turn a working phone into a carefully organized, locally available reference collection with a tested backup plan.",
+      "difficulty": "Advanced",
+      "skill_level": "advanced",
+      "compatible_device_types": ["mobile"],
+      "compatibility": "Requires a working phone with sufficient internal storage, local file access and compatible reader applications. Available features vary by phone model and operating system; no external storage or particular app feature is guaranteed.",
+      "required_skills": [
+        "Plan local storage and file organization.",
+        "Use normal file-management and backup tools and verify a restore or copy.",
+        "Review application permissions and device privacy settings."
+      ],
+      "estimated_time": "1-2 hours",
+      "tools": [
+        "Phone with its normal file-management tools",
+        "Computer and supported data cable, if useful for file organization",
+        "Reader applications from the phone's official app store, if required"
+      ],
+      "materials": [
+        "Reference documents or learning resources you own or are permitted to use",
+        "A separate trusted backup destination, if available"
+      ],
+      "preparation_safety_checks": [
+        "Use only a cool, dry phone without visible battery swelling, damage, unusual heat or charging faults.",
+        "Back up important personal information before reorganizing files.",
+        "Check storage capacity and keep enough free space for normal phone operation."
+      ],
+      "safety_requirements": [
+        "Do not open the phone, remove internal parts or attempt battery work.",
+        "Use official application sources and review permissions before granting access to files.",
+        "Do not copy private or copyrighted materials to a shared destination without permission."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Define the library and its privacy needs",
+          "instructions": "Choose the types of reference materials you need and whether any files are private. Use a short written list to decide which content belongs on the phone and which should remain on another device.",
+          "completion_criteria": "You have a defined collection scope and know which content needs protection."
+        },
+        {
+          "step_number": 2,
+          "title": "Check capacity and file compatibility",
+          "instructions": "Review available internal storage in the phone's normal settings. Select a small sample of permitted files and confirm that a trusted reader available for this phone can open them before collecting the full library.",
+          "completion_criteria": "The sample files open successfully and the planned collection fits without using all available storage."
+        },
+        {
+          "step_number": 3,
+          "title": "Organize and label local files",
+          "instructions": "Create a small set of clearly named folders using the normal file manager. Add descriptive file names and, where useful, a simple source or date note. Avoid installing untrusted indexing or file-management applications.",
+          "completion_criteria": "A sample reference can be found by following the folder names without relying on internet search."
+        },
+        {
+          "step_number": 4,
+          "title": "Prepare and verify a separate copy",
+          "instructions": "If a separate backup destination is available, copy the selected files using a supported file-transfer method. Open a sample from the copied location to confirm the copy is readable; do not treat an untested copy as a backup.",
+          "completion_criteria": "The separate copy contains the selected files and a sample opens successfully, or you have recorded that no backup was available."
+        },
+        {
+          "step_number": 5,
+          "title": "Check privacy and offline access",
+          "instructions": "Review the reader application's permissions and keep the phone's normal screen lock enabled. Temporarily test access in airplane mode, then restore usual connectivity settings and confirm the files remain available.",
+          "completion_criteria": "The library can be used offline and you know which content is stored locally."
+        }
+      ],
+      "expected_outcome": "A locally organized reference collection with tested offline access and, when supported, a checked separate file copy. No device security or backup guarantee is implied.",
+      "verification": [
+        "Locate and open representative files while offline.",
+        "Confirm the separate copy, if made, opens from its destination.",
+        "Check that the phone retains adequate free storage."
+      ],
+      "stop_conditions": [
+        "Stop if the phone becomes unusually hot, swollen, wet, smells burnt or shows electrical damage.",
+        "Stop if the project requires bypassing device security, installing untrusted applications or opening the phone.",
+        "Seek qualified help for hardware, battery or data-recovery problems."
+      ],
+      "professional_help": "Use a qualified service for hardware faults or specialist data recovery. Do not attempt internal repair or battery handling."
     }
   ]
 }
