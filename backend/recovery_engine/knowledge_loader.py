@@ -1,4 +1,6 @@
 
+from copy import deepcopy
+from functools import lru_cache
 import json
 from pathlib import Path
 
@@ -17,6 +19,17 @@ def load_json(filename):
             f"Knowledge file not found: {file_path}"
         )
 
+    stat = file_path.stat()
+    cached_data = _load_json_cached(
+        str(file_path.resolve()),
+        stat.st_mtime_ns,
+        stat.st_size,
+    )
+    return deepcopy(cached_data)
+
+
+@lru_cache(maxsize=32)
+def _load_json_cached(file_path, modified_ns, file_size):
     with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
 

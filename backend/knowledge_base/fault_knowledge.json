@@ -5,7 +5,13 @@
       "category": "Screen",
       "device_type": "mobile",
       "possible_components": ["display"],
-      "related_symptoms": ["cracked screen", "no display", "touch not working", "flickering screen"],
+      "related_symptoms": [
+        "cracked screen",
+        "no display",
+        "touch not working",
+        "flickering screen",
+        "screen flickers"
+      ],
       "inspection_required": true
     },
     {
@@ -19,7 +25,16 @@
       "category": "Power/battery",
       "device_type": "mobile",
       "possible_components": ["battery", "charging_port", "motherboard"],
-      "related_symptoms": ["battery draining", "phone not charging", "phone shutting down", "not powering on"],
+      "related_symptoms": [
+        "battery draining",
+        "battery drains quickly",
+        "phone not charging",
+        "phone shutting down",
+        "shuts down unexpectedly",
+        "phone randomly restarts",
+        "randomly restarts",
+        "not powering on"
+      ],
       "inspection_required": true
     },
     {
@@ -33,14 +48,27 @@
       "category": "USB/charging port",
       "device_type": "mobile",
       "possible_components": ["charging_port", "motherboard"],
-      "related_symptoms": ["loose charging port", "charging connection intermittent", "USB not working"],
+      "related_symptoms": [
+        "loose charging port",
+        "charging connection intermittent",
+        "charging process is inconsistent",
+        "charging is inconsistent",
+        "charging starts and stops",
+        "USB not working"
+      ],
       "inspection_required": true
     },
     {
       "category": "Ports/slots/connectors",
       "device_type": "laptop",
       "possible_components": ["motherboard"],
-      "related_symptoms": ["USB port not working", "HDMI not working", "connector damaged"],
+      "related_symptoms": [
+        "USB port not working",
+        "USB ports are not detecting devices",
+        "USB devices are not detected",
+        "HDMI not working",
+        "connector damaged"
+      ],
       "inspection_required": true
     },
     {
@@ -61,7 +89,14 @@
       "category": "Performance",
       "device_type": "laptop",
       "possible_components": ["ram", "ssd", "cooling_fan"],
-      "related_symptoms": ["slow laptop", "frequent freezing", "high temperature", "slow startup"],
+      "related_symptoms": [
+        "slow laptop",
+        "frequent freezing",
+        "applications keep freezing",
+        "high temperature",
+        "slow startup",
+        "very slow startup"
+      ],
       "inspection_required": true
     },
     {
@@ -82,7 +117,70 @@
       "category": "Speaker/amplifier",
       "device_type": "mobile",
       "possible_components": ["speaker"],
-      "related_symptoms": ["no sound", "distorted audio", "low speaker volume"],
+      "related_symptoms": [
+        "no sound",
+        "distorted audio",
+        "speaker sounds distorted",
+        "low speaker volume"
+      ],
+      "inspection_required": true
+    },
+    {
+      "category": "Other",
+      "device_type": "mobile",
+      "possible_components": [],
+      "related_symptoms": [],
+      "inspection_required": true
+    },
+    {
+      "category": "Liquid damage",
+      "device_type": "mobile",
+      "possible_components": [],
+      "related_symptoms": [
+        "fell into water",
+        "fell in water",
+        "dropped in water",
+        "got wet",
+        "exposed to liquid",
+        "exposed to water",
+        "liquid exposure",
+        "water exposure"
+      ],
+      "inspection_required": true
+    },
+    {
+      "category": "Integrated keyboard",
+      "device_type": "laptop",
+      "possible_components": ["keyboard"],
+      "related_symptoms": [
+        "keyboard keys are not responding",
+        "keyboard keys not responding",
+        "keys are not responding",
+        "keyboard is intermittent"
+      ],
+      "inspection_required": true
+    },
+    {
+      "category": "Integrated pointing device",
+      "device_type": "laptop",
+      "possible_components": [],
+      "related_symptoms": [
+        "touchpad works intermittently",
+        "touchpad is intermittent",
+        "touchpad intermittently responds"
+      ],
+      "inspection_required": true
+    },
+    {
+      "category": "Overheating",
+      "device_type": "laptop",
+      "possible_components": ["cooling_fan"],
+      "related_symptoms": [
+        "fan is making a loud noise",
+        "loud fan noise",
+        "laptop overheats",
+        "laptop becomes unusually hot"
+      ],
       "inspection_required": true
     }
   ]

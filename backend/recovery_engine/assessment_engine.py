@@ -1,10 +1,17 @@
 
+import logging
+import time
+
 from recovery_engine.ml_engine import predict_fault
 from recovery_engine.recovery_decision import generate_recovery_decision
 from recovery_engine.response_generator import generate_detailed_response
 
 
+logger = logging.getLogger(__name__)
+
+
 def run_assessment(device_type, symptoms):
+    assessment_started = time.perf_counter()
 
     # Step 1: Run the trained ML model
     ml_result = predict_fault(
@@ -15,10 +22,16 @@ def run_assessment(device_type, symptoms):
     predicted_fault = ml_result["predicted_fault_category"]
 
     # Step 2: Apply knowledge-based and safety decisions
+    decision_started = time.perf_counter()
     decision_result = generate_recovery_decision(
         device_type,
         symptoms,
         predicted_fault
+    )
+    logger.info(
+        "Assessment knowledge and safety timing device_type=%s elapsed_ms=%.2f",
+        device_type,
+        (time.perf_counter() - decision_started) * 1000,
     )
 
     # Step 3: Generate the detailed assessment response
@@ -63,6 +76,11 @@ def run_assessment(device_type, symptoms):
         )
     }
 
+    logger.info(
+        "Assessment total processing time device_type=%s elapsed_ms=%.2f",
+        device_type,
+        (time.perf_counter() - assessment_started) * 1000,
+    )
     return report
 
 

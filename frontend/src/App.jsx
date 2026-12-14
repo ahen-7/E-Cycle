@@ -587,10 +587,35 @@ function App() {
               {reportedSymptoms || "No symptom description was available."}
             </p>
             <p>
-              {limitedEvidence
-                ? "Your description does not provide enough information to strongly point to one cause. Treat the possible issue above as uncertain."
-                : `Your description led us to consider "${overview.title || "this issue"}" as an area to investigate. Similar symptoms can have different causes, so this is not proof of a fault.`}
+              {evidence.summary ||
+                (limitedEvidence
+                  ? "Your description does not provide enough information to strongly point to one cause. Treat the possible issue above as uncertain."
+                  : `Your description led us to consider "${overview.title || "this issue"}" as an area to investigate. Similar symptoms can have different causes, so this is not proof of a fault.`)}
             </p>
+            {detail.additional_areas_to_investigate?.length > 0 && (
+              <>
+                <h4>Other reported symptoms to investigate separately</h4>
+                {detail.additional_areas_to_investigate.map((area, index) => (
+                  <div className="suggested-component" key={`${area.title}-${index}`}>
+                    <h4>{area.title}</h4>
+                    {area.reported_details?.length > 0 && (
+                      <p>
+                        <strong>Reported details: </strong>
+                        {area.reported_details.join("; ")}
+                      </p>
+                    )}
+                    <p>{area.description}</p>
+                    {area.inspection_guidance?.length > 0 && (
+                      <ul>
+                        {area.inspection_guidance.map((guidance, guidanceIndex) => (
+                          <li key={guidanceIndex}>{guidance}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </>
+            )}
           </div>
 
           <div className="report-section">
@@ -609,9 +634,9 @@ function App() {
               </>
             ) : (
               <p>
-                The available guidance does not describe specific effects for
-                this possible issue. Continue to rely on the symptoms you
-                observed and seek help if the problem persists.
+                {detail.additional_areas_to_investigate?.length > 0
+                  ? "Your report includes symptoms that may involve more than one device function. The affected parts and any relationship between symptoms cannot be confirmed from this assessment."
+                  : "The available guidance does not describe specific effects for this possible issue. Continue to rely on the symptoms you observed and seek help if the problem persists."}
               </p>
             )}
           </div>

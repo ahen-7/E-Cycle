@@ -13,31 +13,63 @@ KEYWORD_VARIATIONS = {
         "deformed", "deformation", "battery distorted"
     ],
     "overheating": [
-        "overheating", "overheated", "too hot",
-        "getting hot", "heating up"
+        "overheating", "overheated", "overheats", "overheat",
+        "becomes unusually hot", "become unusually hot",
+        "gets unusually hot", "getting unusually hot",
+        "is unusually hot", "unusually hot",
+        "device is getting hot", "phone is getting hot",
+        "laptop is getting hot", "device is too hot",
+        "phone is too hot", "laptop is too hot",
+        "device is heating up", "phone is heating up",
+        "laptop is heating up",
+        "hot to the touch", "too hot to touch",
+        "heats up unusually", "heating up unusually",
+        "runs unusually hot"
     ],
     "battery overheating": [
-    "battery overheating",
-    "battery is overheating",
-    "battery overheated",
-    "battery is getting hot",
-    "battery getting hot",
-    "battery is too hot",
-    "battery too hot",
-    "battery is hot",
-    "hot battery"
-],
+        "battery overheating",
+        "battery is overheating",
+        "battery overheated",
+        "battery overheats",
+        "battery is getting hot",
+        "battery getting hot",
+        "battery is too hot",
+        "battery too hot",
+        "battery is hot",
+        "battery is unusually hot",
+        "battery is hot to the touch",
+        "hot battery"
+    ],
     "burning smell": [
         "burning smell", "burnt smell",
         "smell of burning", "smells burnt",
         "smoke", "sparks", "catching fire"
     ],
     "water damage": [
-        "water damage", "water damaged"
+        "water damage", "water damaged", "water exposure",
+        "exposure to water", "exposed to water",
+        "fell into water", "fell in water", "dropped in water",
+        "got wet", "became wet"
     ],
     "liquid damage": [
         "liquid damage", "liquid damaged",
-        "water spill", "liquid spill"
+        "water spill", "liquid spill", "liquid exposure",
+        "exposure to liquid", "exposed to liquid",
+        "liquid spilled on the device", "spilled liquid on the device"
+    ],
+    "water exposure": [
+        "water exposure", "exposure to water", "exposed to water",
+        "fell into water", "fell in water", "dropped in water",
+        "got wet", "became wet"
+    ],
+    "liquid exposure": [
+        "liquid exposure", "exposure to liquid", "exposed to liquid",
+        "liquid spilled on the device", "spilled liquid on the device"
+    ],
+    "exposed wiring": [
+        "exposed wiring", "exposed wire", "exposed wires",
+        "exposed electrical wiring", "bare wire", "bare wires",
+        "exposed conductor"
     ],
     "broken screen": [
         "broken screen", "screen is broken",

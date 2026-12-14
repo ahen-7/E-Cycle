@@ -1,5 +1,8 @@
 
 import csv
+import logging
+import threading
+import time
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -19,6 +22,13 @@ DATASETS = {
 
 # Cache trained models to avoid training repeatedly
 MODEL_CACHE = {}
+_MODEL_CACHE_LOCK = threading.Lock()
+logger = logging.getLogger(__name__)
+
+# Held-out best-match values on the current corpora place the lower tail
+# around 0.18-0.20 and the median around 0.43-0.46.
+WEAK_SIMILARITY_THRESHOLD = 0.20
+USEFUL_SIMILARITY_THRESHOLD = 0.45
 
 
 def load_records(device_type):
@@ -60,55 +70,62 @@ def load_records(device_type):
 
 
 def train_model(device_type):
+    started = time.perf_counter()
+    with _MODEL_CACHE_LOCK:
+        if device_type in MODEL_CACHE:
+            logger.info(
+                "Assessment model cache hit device_type=%s elapsed_ms=%.2f",
+                device_type,
+                (time.perf_counter() - started) * 1000,
+            )
+            return MODEL_CACHE[device_type]
 
-    if device_type in MODEL_CACHE:
-        return MODEL_CACHE[device_type]
+        records = load_records(device_type)
+        descriptions = [
+            record["problem"] for record in records
+        ]
+        labels = [
+            record["fault_type"] for record in records
+        ]
 
-    records = load_records(device_type)
+        if len(set(labels)) < 2:
+            raise ValueError(
+                "At least two fault categories are required."
+            )
 
-    descriptions = [
-        record["problem"] for record in records
-    ]
-
-    labels = [
-        record["fault_type"] for record in records
-    ]
-
-    if len(set(labels)) < 2:
-        raise ValueError(
-            "At least two fault categories are required."
+        # Use the same TF-IDF configuration as evaluation
+        vectorizer = TfidfVectorizer(
+            lowercase=True,
+            ngram_range=(1, 2),
+            min_df=1,
+            sublinear_tf=True
+        )
+        training_vectors = vectorizer.fit_transform(
+            descriptions
         )
 
-    # Use the same TF-IDF configuration as evaluation
-    vectorizer = TfidfVectorizer(
-        lowercase=True,
-        ngram_range=(1, 2),
-        min_df=1,
-        sublinear_tf=True
+        # Primary classification model
+        model = LogisticRegression(
+            max_iter=1000,
+            class_weight="balanced",
+            random_state=42
+        )
+        model.fit(training_vectors, labels)
+
+        trained_data = {
+            "model": model,
+            "vectorizer": vectorizer,
+            "training_vectors": training_vectors,
+            "records": records
+        }
+        MODEL_CACHE[device_type] = trained_data
+
+    logger.info(
+        "Assessment model trained device_type=%s records=%d elapsed_ms=%.2f",
+        device_type,
+        len(records),
+        (time.perf_counter() - started) * 1000,
     )
-
-    training_vectors = vectorizer.fit_transform(
-        descriptions
-    )
-
-    # Primary classification model
-    model = LogisticRegression(
-        max_iter=1000,
-        class_weight="balanced",
-        random_state=42
-    )
-
-    model.fit(training_vectors, labels)
-
-    trained_data = {
-        "model": model,
-        "vectorizer": vectorizer,
-        "training_vectors": training_vectors,
-        "records": records
-    }
-
-    MODEL_CACHE[device_type] = trained_data
-
     return trained_data
 
 
@@ -133,6 +150,7 @@ def predict_fault(device_type, symptoms, top_k=3):
     training_vectors = trained_data["training_vectors"]
     records = trained_data["records"]
 
+    prediction_started = time.perf_counter()
     # Convert user symptoms into TF-IDF features
     query_vector = vectorizer.transform([symptoms])
 
@@ -159,8 +177,10 @@ def predict_fault(device_type, symptoms, top_k=3):
         }
         for category, score in ranked_categories[:top_k]
     ]
+    prediction_elapsed = time.perf_counter() - prediction_started
 
     # Retrieve similar historical cases
+    similarity_started = time.perf_counter()
     similarities = cosine_similarity(
         query_vector,
         training_vectors
@@ -200,6 +220,25 @@ def predict_fault(device_type, symptoms, top_k=3):
         if similar_cases
         else "no_textual_match"
     )
+    best_similarity = max(
+        (case["similarity_score"] for case in similar_cases),
+        default=0,
+    )
+    if best_similarity < WEAK_SIMILARITY_THRESHOLD:
+        evidence_status = "limited_evidence"
+        evidence_strength = "weak"
+    elif best_similarity < USEFUL_SIMILARITY_THRESHOLD:
+        evidence_strength = "moderate"
+    else:
+        evidence_strength = "useful"
+    similarity_elapsed = time.perf_counter() - similarity_started
+
+    logger.info(
+        "Assessment inference timing device_type=%s prediction_ms=%.2f similarity_retrieval_ms=%.2f",
+        device_type,
+        prediction_elapsed * 1000,
+        similarity_elapsed * 1000,
+    )
 
     return {
         "device_type": device_type,
@@ -208,6 +247,7 @@ def predict_fault(device_type, symptoms, top_k=3):
         "alternative_categories": alternative_categories,
         "similar_cases": similar_cases,
         "evidence_status": evidence_status,
+        "evidence_strength": evidence_strength,
         "training_records": len(records),
         "score_note": (
             "Classifier scores are not calibrated diagnostic "

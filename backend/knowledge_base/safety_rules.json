@@ -42,10 +42,32 @@
 }
 ,
     {
+      "id": "device_overheating",
+      "title": "Unusual device overheating",
+      "applies_to": ["mobile", "laptop"],
+      "triggers": ["overheating"],
+      "severity": "medium",
+      "action": "Pause use and charging while the device is unusually hot. Seek qualified inspection if the heat persists or returns.",
+      "instructions": [
+        "Stop using and charging the device while it is unusually hot.",
+        "If safe, disconnect external power without touching damaged parts.",
+        "Let the device cool naturally on a clear, stable surface; do not use heat or attempt to open it.",
+        "Arrange qualified inspection if unusual heat persists or returns.",
+        "If there is smoke, a burning smell or battery swelling, move away and follow urgent professional guidance."
+      ],
+      "blocks_diy_recovery": false
+    },
+    {
       "id": "liquid_damage",
       "title": "Liquid-damaged electronics",
       "applies_to": ["mobile", "laptop"],
-      "triggers": ["water damage", "liquid damage", "liquid spill"],
+      "triggers": [
+        "water damage",
+        "liquid damage",
+        "liquid spill",
+        "water exposure",
+        "liquid exposure"
+      ],
       "severity": "high",
       "action": "Avoid powering or charging the device until it has been professionally assessed.",
       "instructions": [
@@ -66,7 +88,8 @@
     "sparks",
     "short circuit",
     "burnt circuit",
-    "electrical damage"
+    "electrical damage",
+    "exposed wiring"
   ],
   "severity": "critical",
   "action": "Stop using and charging the device. Move away if there is smoke, fire or active sparking.",

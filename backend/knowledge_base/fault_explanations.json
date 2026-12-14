@@ -286,6 +286,98 @@
         "Arrange professional testing of the speaker and its connection."
       ],
       "limitations": "Poor audio quality does not necessarily indicate a defective speaker. Software settings and other audio components may be responsible."
+    },
+    {
+      "category": "Other",
+      "device_types": ["mobile"],
+      "title": "Mobile symptoms need further assessment",
+      "overview": "The available information does not identify one specific mobile-device fault. Several symptoms may affect different functions, and the cause cannot be established from this result alone.",
+      "possible_causes": [],
+      "indicators": [],
+      "inspection_guidance": [
+        "Consider each reported symptom separately and note when it occurs.",
+        "Seek qualified assessment when several symptoms persist or follow liquid exposure."
+      ],
+      "limitations": "The available evidence is insufficient to identify a specific fault or confirm that any component is damaged."
+    },
+    {
+      "category": "Liquid damage",
+      "device_types": ["mobile"],
+      "title": "Possible effects after liquid exposure",
+      "overview": "Liquid exposure can be followed by intermittent charging, restarts, distorted audio or display changes. These symptoms do not confirm that liquid entered the phone or identify which internal parts, if any, are affected.",
+      "possible_causes": [
+        "Liquid exposure may affect internal connections or electronic circuitry; the exact area cannot be determined remotely."
+      ],
+      "indicators": [
+        "Charging or power behavior may become intermittent after reported liquid exposure.",
+        "Audio or display behavior may change after reported liquid exposure."
+      ],
+      "inspection_guidance": [
+        "Do not power on or charge the phone until it has been assessed by a qualified technician.",
+        "Arrange professional inspection before attempting repair or component recovery."
+      ],
+      "limitations": "Reported exposure and symptoms do not establish whether liquid entered the phone or which components may be affected."
+    },
+    {
+      "category": "Integrated keyboard",
+      "device_types": ["laptop"],
+      "title": "Laptop keyboard input problems",
+      "overview": "Unresponsive keys can result from software settings, key-level problems or a keyboard connection or hardware fault. The symptom alone does not identify which cause applies.",
+      "possible_causes": [
+        "A setting or software problem may affect keyboard input.",
+        "One or more keys or the keyboard assembly may not be responding correctly.",
+        "A connection or other internal fault may require professional inspection."
+      ],
+      "indicators": [
+        "Some or all keys do not respond consistently.",
+        "Keyboard input changes while other laptop functions continue to work."
+      ],
+      "inspection_guidance": [
+        "Note which keys fail and whether the problem occurs in more than one application.",
+        "Check keyboard settings using the operating system's normal controls.",
+        "Do not open the laptop; arrange qualified inspection if keys remain unresponsive or liquid exposure occurred."
+      ],
+      "limitations": "Unresponsive keys do not confirm a failed keyboard assembly or internal connection."
+    },
+    {
+      "category": "Integrated pointing device",
+      "device_types": ["laptop"],
+      "title": "Laptop touchpad input problems",
+      "overview": "Intermittent touchpad response can be related to settings, software or a hardware or connection problem. The available symptoms do not identify which cause applies.",
+      "possible_causes": [
+        "Touchpad settings or software may affect pointer response.",
+        "A touchpad or internal connection problem may require professional inspection."
+      ],
+      "indicators": [
+        "The pointer or touchpad gestures respond intermittently.",
+        "The problem may continue after checking the operating system's normal touchpad settings."
+      ],
+      "inspection_guidance": [
+        "Check touchpad enablement and sensitivity using normal operating-system settings.",
+        "If available, compare operation with a known-working external mouse without opening the laptop.",
+        "Arrange qualified inspection if the touchpad remains intermittent or other input and port issues are present."
+      ],
+      "limitations": "Intermittent touchpad response does not confirm a failed touchpad or internal connection."
+    },
+    {
+      "category": "Overheating",
+      "device_types": ["laptop"],
+      "title": "Possible laptop cooling or heat concern",
+      "overview": "A loud fan can mean the laptop is working harder to control heat, but fan noise alone does not confirm overheating or a failed cooling component.",
+      "possible_causes": [
+        "High system activity can make the cooling fan run more often.",
+        "Airflow or cooling performance may need inspection if unusual heat or persistent fan noise occurs."
+      ],
+      "indicators": [
+        "The cooling fan runs loudly or more often than usual.",
+        "The laptop feels unusually hot or slows down while the fan is running."
+      ],
+      "inspection_guidance": [
+        "Use the laptop on a hard, clear surface and check that external vents are not covered.",
+        "Stop using and charging it while unusually hot; seek qualified inspection if heat persists or returns.",
+        "Do not open the laptop or power adapter as part of this check."
+      ],
+      "limitations": "Fan noise does not by itself establish overheating or identify a defective part."
     }
   ]
 }
